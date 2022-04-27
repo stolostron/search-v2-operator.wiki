@@ -4,27 +4,34 @@ Red Hat Advanced Cluster Management makes it easy for users to create and manage
 # Architecture Diagram
 
 ```
+
+
 TODO: Add updated architecture diagram here.
+
+
 ```
 
 ## Components
+
+### Search Operator
+- Deploys all the components.
 
 ### Database
 - PostgreSQL
 
 ### Collector
 - Deployed on each managed cluster.
-- Discovers K8s resources dynamically. (ie. kubectl api-resources) and watches for updates.
+- Discovers Kubernetes resources dynamically and watches for updates.
   - CLI equivalent: `oc api-resources`
   - CLI equivalent: `oc get <resource> --all-namespaces --watch`
-- Will queue events for a short period (target is < 5 seconds) to optimize network requests.
+- Collects and sends data to the indexer every 5 seconds.
 - Computes relationships for resources within the cluster.
 
 ### Indexer
 - Receives data from the collectors and writes to the database.
 - Watches resources in the hub cluster (e.g. clusters, applications, policies).
 - Computes multi-cluster relationships (ie. Applications).
-- Keeps track of activity from connected collectors.
+- Keeps track of activity from connected collectors (heartbeat).
 
 ### Search API
 - Provides an API to query the data.
