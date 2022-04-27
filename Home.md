@@ -14,6 +14,4 @@ Role Based Access Control (RBAC) |RBAC implementation | TODO: Add link once merg
 ### Developer documentation
 > This section has topics to help developing the search components.
 
-Topic | Description
----   | ---
-Creating users on OpenShift | TODO: Add topic
+**TOPICS LIST ON THE RIGHT NAVIGATION --->**
