@@ -8,7 +8,8 @@ Topic | Description | Comments
 ---   | ---         | ---
 Architecture |Architecture diagram and overview of components| TODO: Move and add link
 [Access the Search API (V1)](https://github.com/stolostron/search-api/blob/main/docs/API_ACCESS.md) | Documentation to expose and access the API |
-Role Based Access Control (RBAC) |RBAC implementation | TODO: Add link once merged
+API Documentation | Search API documentation (GraphQL) | TODO
+Role Based Access Control (RBAC) | RBAC implementation | TODO: Add link once merged
 
 
 ### Developer documentation
