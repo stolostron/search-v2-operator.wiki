@@ -1,7 +1,7 @@
-# Search Operator Documentation
 This is the central place to collect all the documentation for the search operator.
 
-### Feature documentation
+
+## Feature documentation
 > This section has topics for the end user of the search operator.
 
 Topic | Description | Comments
@@ -12,7 +12,7 @@ API Documentation | Search API documentation (GraphQL) | TODO: Publish playgroun
 [Role Based Access Control (RBAC)](https://github.com/stolostron/search-v2-operator/blob/main/docs/RBAC.md) | RBAC implementation
 
 
-### Developer documentation
+## Developer documentation
 > This section has topics to help developing the search components.
 
 **TOPICS LIST ON THE RIGHT NAVIGATION --->**
