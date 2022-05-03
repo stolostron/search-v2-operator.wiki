@@ -1,8 +1,9 @@
+# Search Operator
 This is the central place to collect all the documentation for the search operator.
 
 
 ## Feature documentation
-> This section has topics for the end user of the search operator.
+This section has topics for the end user of the search operator.
 
 Topic | Description | Comments
 ---   | ---         | ---
@@ -13,6 +14,6 @@ API Documentation | Search API documentation (GraphQL) | TODO: Publish playgroun
 
 
 ## Developer documentation
-> This section has topics to help developing the search components.
+This section has topics to help developing the search components.
 
-**TOPICS LIST ON THE RIGHT NAVIGATION --->**
+**COMPLETE TOPICS LIST ON THE RIGHT NAVIGATION --->**
