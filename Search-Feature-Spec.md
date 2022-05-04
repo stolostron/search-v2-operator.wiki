@@ -14,10 +14,10 @@ TODO: Add updated architecture diagram here.
 ## Components
 
 ### Search Operator
-- Deploys all the components.
+- Deploys, configures, and monitors the components.
 
 ### Database
-- PostgreSQL
+- [PostgreSQL 13](https://catalog.redhat.com/software/containers/rhel8/postgresql-13/5ffdbdef73a65398111b8362)
 
 ### Collector
 - Deployed on each managed cluster.
