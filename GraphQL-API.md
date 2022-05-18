@@ -13,7 +13,14 @@ At this point we assume that you have installed the Search operator on your clus
     oc set env deployment/search-api -n open-cluster-management PLAYGROUND_MODE=true   
     ```
 3. Create a route to access from outside the cluster.
-
+    ```
+    oc create route passthrough search-api --service=search-search-api -n open-cluster-management
+    ```
+4. Open the route in your browser.
+    ```
+    PLAYGROUND_URL=https://$(ooc get route search-api -o custom-columns=Route:.spec.host --no-headers)/playground
+    open $PLAYGROUND_URL
+    ```
 
 
 
