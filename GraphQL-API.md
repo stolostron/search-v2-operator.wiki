@@ -18,7 +18,7 @@ At this point we assume that you have installed the Search operator on your clus
     ```
 4. Open the route in your browser.
     ```
-    PLAYGROUND_URL=https://$(ooc get route search-api -o custom-columns=Route:.spec.host --no-headers)/playground
+    PLAYGROUND_URL=https://$(oc get route search-api -o custom-columns=Route:.spec.host --no-headers)/playground
     open $PLAYGROUND_URL
     ```
 
