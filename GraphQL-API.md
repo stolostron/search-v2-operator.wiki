@@ -25,9 +25,9 @@ At this point we assume that you have installed the Search operator on your clus
 
 
 ## Authentication
-The Search API is protected using kubernetes authentication. You must add your OCP API token in the Authentication header on Playground.
+The Search API is protected using kubernetes authentication. You must add your OCP API token in the Authorization header on Playground.
 
-<img width="1540" alt="image" src="https://user-images.githubusercontent.com/4671325/169149858-ee89832e-1094-446a-961e-1f239df5ad5e.png">
+<img width="1539" alt="image" src="https://user-images.githubusercontent.com/4671325/169152609-fa5dcec8-ea87-438b-8273-3dc434d4ae85.png">
 
 Obtain your OCP API token:
 - From the CLI:
