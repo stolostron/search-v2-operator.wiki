@@ -25,6 +25,14 @@ At this point we assume that you have installed the Search operator on your clus
 
 
 ## Authentication
+The backend API is protected, so you must add your OCP authentication token in the Authentication header. See image below.
+
+<img width="1540" alt="image" src="https://user-images.githubusercontent.com/4671325/169149858-ee89832e-1094-446a-961e-1f239df5ad5e.png">
+
+To get your token from the CLI:
+```
+oc whoami -t
+```
 
 
 ## Sample Queries
