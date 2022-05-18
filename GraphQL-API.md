@@ -40,3 +40,27 @@ Go to https://oauth-openshift.apps.{{your-ocp-cluster-url}}/oauth/token/request
 ```
 
 ## Sample Queries
+
+1. Search for deployments:  
+    Query:
+    ```
+    query mySearch($input: [SearchInput]) {
+        searchResult: search(input: $input) {
+        		items
+            }
+    }
+    ```
+    Variables:  
+    ```
+    {"input":[
+        {
+            "keywords":[],
+            "filters":[
+                {"property":"kind","values":["Deployment"]}],
+            "limit":10
+        }
+    ]}
+    ```
+    Result:
+    <img width="1916" alt="image" src="https://user-images.githubusercontent.com/4671325/169153585-21aaf264-bd79-4971-9195-46bc3c90a7f8.png">
+
