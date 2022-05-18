@@ -25,16 +25,16 @@ At this point we assume that you have installed the Search operator on your clus
 
 
 ## Authentication
-The backend API is protected, so you must add your OCP authentication token in the Authentication header. See image below.
+The Search API is protected using kubernetes authentication. You must add your OCP API token in the Authentication header on Playground.
 
 <img width="1540" alt="image" src="https://user-images.githubusercontent.com/4671325/169149858-ee89832e-1094-446a-961e-1f239df5ad5e.png">
 
 Obtain your OCP API token:
-From the CLI:
+- From the CLI:
 ```
 oc whoami -t
 ```
-From web browser:
+- From web browser:
 ```
 Go to https://oauth-openshift.apps.{{your-ocp-cluster-url}}/oauth/token/request
 ```
