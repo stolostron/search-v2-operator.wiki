@@ -1,7 +1,8 @@
-The Search API is a GraphQL endpoint. The GraphQL schema is self documented and it could be accessed by any client like cURL or Postman.
-Our deployment includes the Playground client which could be enabled to browse the schema documentation for development purposes.
+The Search API is a [GraphQL](https://graphql.org/) endpoint. The GraphQL schema is self documented and it could be accessed by any client like [curl](https://graphql.org/) or [Postman](https://www.postman.com/).
 
-## Enable Playground and configure access
+The search deployment includes the [GraphQL Playground](https://github.com/graphql/graphql-playground) client which could be enabled to browse the schema documentation for development purposes.
+
+## Enable and access GraphQL Playground
 At this point you should have installed the Search operator on your OpenShift cluster.
 
 ```
@@ -18,7 +19,6 @@ oc create route passthrough search-api --service=search-search-api -n open-clust
 PLAYGROUND_URL=https://$(oc get route search-api -o custom-columns=host:.spec.host --no-headers -n open-cluster-management)/playground
 echo "Open Playground from your browser: $PLAYGROUND_URL"
 ```
-
 
 
 ## Authentication
