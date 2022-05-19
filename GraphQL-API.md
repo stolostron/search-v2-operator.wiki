@@ -4,16 +4,16 @@ The Search API is a GraphQL endpoint. The GraphQL schema is self documented and 
 At this point you should have installed the Search operator on your OpenShift cluster.
 
 ```
-# 1. Pause the operator
+# 1. Pause the operator.
 oc annotate search search-v2-operator search-pause=true
     
-# 2. Set the environment `PLAYGROUND_MODE=true`
+# 2. Enable Playground on the API deployment.
 oc set env deployment/search-api -n open-cluster-management PLAYGROUND_MODE=true   
 
-# 3. Create a route to access from outside the cluster.
+# 3. Create a route to access the API from outside the cluster.
 oc create route passthrough search-api --service=search-search-api -n open-cluster-management
 
-# 4. Open the route in your browser.
+# 4. Open Playground from your browser.
 PLAYGROUND_URL=https://$(oc get route search-api -o custom-columns=Route:.spec.host --no-headers -n open-cluster-management)/playground
 echo "Open Playground from your browser: $PLAYGROUND_URL"
 
