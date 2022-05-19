@@ -1,4 +1,5 @@
-The Search API is a GraphQL endpoint. The GraphQL schema is self documented and could be accessed by any client like Postman. Our deployment includes the Playground client that could be enabled for development purposes.
+The Search API is a GraphQL endpoint. The GraphQL schema is self documented and it could be accessed by any client like cURL or Postman.
+Our deployment includes the Playground client which could be enabled to browse the schema documentation for development purposes.
 
 ## Enable Playground and configure access
 At this point you should have installed the Search operator on your OpenShift cluster.
@@ -14,27 +15,26 @@ oc set env deployment/search-api -n open-cluster-management PLAYGROUND_MODE=true
 oc create route passthrough search-api --service=search-search-api -n open-cluster-management
 
 # 4. Open Playground from your browser.
-PLAYGROUND_URL=https://$(oc get route search-api -o custom-columns=Route:.spec.host --no-headers -n open-cluster-management)/playground
+PLAYGROUND_URL=https://$(oc get route search-api -o custom-columns=host:.spec.host --no-headers -n open-cluster-management)/playground
 echo "Open Playground from your browser: $PLAYGROUND_URL"
-
 ```
 
 
 
 ## Authentication
-The Search API is protected using kubernetes authentication. You must add your OCP API token in the Authorization header on Playground.
+The Search API is protected using Kubernetes authentication. You must obtain your OCP API token and add it on Playground.
 
+- Get your API token from the OCP CLI:
+    ```
+    oc whoami -t
+    ```
+- Get your API token from the OCP web console:
+    ```
+    Go to https://oauth-openshift.apps.{{your-ocp-cluster-url}}/oauth/token/request
+   ```
+
+Add the header `Authorization: "Bearer {{your-api-token}}"` on Playground.
 <img width="1539" alt="image" src="https://user-images.githubusercontent.com/4671325/169152609-fa5dcec8-ea87-438b-8273-3dc434d4ae85.png">
-
-Obtain your OCP API token:
-- From the CLI:
-```
-oc whoami -t
-```
-- From web browser:
-```
-Go to https://oauth-openshift.apps.{{your-ocp-cluster-url}}/oauth/token/request
-```
 
 ## Sample Queries
 
