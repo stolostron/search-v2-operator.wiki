@@ -24,7 +24,7 @@ echo "Open Playground from your browser: $PLAYGROUND_URL"
 
 
 ## Authentication
-The Search API is protected using Kubernetes authentication. You must obtain your OCP API token and add it on Playground.
+The Search API is protected using Kubernetes authentication. You must obtain your OCP API token and add it to the request as the Authorization header. 
 
 - Get your API token from the OCP CLI:
     ```
@@ -35,7 +35,7 @@ The Search API is protected using Kubernetes authentication. You must obtain you
     Go to https://oauth-openshift.apps.{{your-ocp-cluster-url}}/oauth/token/request
    ```
 
-Add the header `Authorization: "Bearer {{your-api-token}}"` on Playground.
+Add the header `Authorization: "Bearer {{your-api-token}}"`.
 <img width="1539" alt="image" src="https://user-images.githubusercontent.com/4671325/169152609-fa5dcec8-ea87-438b-8273-3dc434d4ae85.png">
 
 ## Sample Queries
