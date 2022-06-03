@@ -5,11 +5,11 @@ This is the central place to collect the documentation for the search operator a
 ## Feature documentation
 This section has topics for the end user of the search operator.
 
-Topic | Description | Comments
----   | ---         | ---
-[Feature spec](https://github.com/stolostron/search-v2-operator/wiki/Feature-Spec) |Architecture diagram and overview of components|
-[Search Query API](https://github.com/stolostron/search-v2-operator/wiki/GraphQL-API)| Expose and access the Search Query API and schema documentation. | [Access the Search API (V1)](https://github.com/stolostron/search-api/blob/main/docs/API_ACCESS.md)
-[Role Based Access Control (RBAC)](https://github.com/stolostron/search-v2-operator/blob/main/docs/RBAC.md) | RBAC implementation
+Topic | Description
+---   | ---    
+[Feature spec](https://github.com/stolostron/search-v2-operator/wiki/Feature-Spec) | Feature Architecture and overview of components.
+[Using the Search Query API](https://github.com/stolostron/search-v2-operator/wiki/GraphQL-API)| Expose and use the Search Query API. [Doc for Search V1](https://github.com/stolostron/search-api/blob/main/docs/API_ACCESS.md)
+[Role Based Access Control (RBAC)](https://github.com/stolostron/search-v2-operator/blob/main/docs/RBAC.md) | Deep dive into the RBAC implementation.
 
 
 ## Developer documentation
