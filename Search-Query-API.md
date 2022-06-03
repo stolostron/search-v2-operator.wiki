@@ -9,7 +9,7 @@ At this point you should have installed the Search operator on your OpenShift cl
 Use the following commands to enable the Playground client and create a route to access the API from outside of your cluster.
 ```
 # 1. Pause the operator.
-oc annotate search search-v2-operator search-pause=true
+oc annotate search search-v2-operator -n open-cluster-management search-pause=true
     
 # 2. Enable Playground on the API deployment.
 oc set env deployment/search-api -n open-cluster-management PLAYGROUND_MODE=true   
