@@ -8,7 +8,7 @@ This section has topics for the end user of the search operator.
 Topic | Description
 ---   | ---    
 [Feature spec](https://github.com/stolostron/search-v2-operator/wiki/Feature-Spec) | Feature Architecture and overview of components.
-[Using the Search Query API](https://github.com/stolostron/search-v2-operator/wiki/GraphQL-API)| Expose and use the Search Query API. [Doc for Search V1](https://github.com/stolostron/search-api/blob/main/docs/API_ACCESS.md)
+[Using the Search Query API](https://github.com/stolostron/search-v2-operator/wiki/Search-Query-API)| Expose and use the Search Query API. [Doc for Search V1](https://github.com/stolostron/search-api/blob/main/docs/API_ACCESS.md)
 [Role Based Access Control (RBAC)](https://github.com/stolostron/search-v2-operator/blob/main/docs/RBAC.md) | Deep dive into the RBAC implementation.
 
 
