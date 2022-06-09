@@ -1,1 +1,1 @@
-# This topic moved to [Search Query API.](../Search-Query-API)
+# This topic moved to [Search Query API.](../wiki/Search-Query-API)
