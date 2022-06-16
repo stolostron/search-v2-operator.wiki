@@ -3,10 +3,10 @@ Starting in ACM 2.5, you can control which resources are collected by search usi
 ## Feature spec
 https://github.com/stolostron/search-collector#dev-preview-search-configurable-collection
 
-## Distribute the search-collector-config to the managed clusters using a policy
+## Distribute the ConfigMap to the managed clusters using a policy
 
-We can create a policy to distribute the search-collector-config to the managed clusters.
-In this example, we create a config to stop collecting the Kubernetes resource `secrets` from all clusters where the search add-on is available.
+We can create a policy to distribute the ConfigMap `search-collector-config` to the managed clusters.
+In this example, we create a Policy with the configuration to stop collecting the Kubernetes resource `secrets` from all managed clusters where the search add-on is available.
 
 
 #### Sample Policy
