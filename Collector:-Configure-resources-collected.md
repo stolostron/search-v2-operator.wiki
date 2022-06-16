@@ -7,7 +7,8 @@ https://github.com/stolostron/search-collector#dev-preview-search-configurable-c
 
 **LIMITATION: Currently this requires that the search-collector pod is restarted manually.**
 
-In this example we want search to stop collecting the Kubernetes resource `secrets`.
+We can create a policy to distribute the search-collector-config to the managed clusters.
+In this example, we create a config to stop collecting the Kubernetes resource `secrets` from all clusters where the search add-on is available.
 
 
 #### Sample Policy, PlacementRule, and PlacementBinding
@@ -64,7 +65,7 @@ spec:
       - key: cloud
         operator: In
         values:
-          - Amazon
+          - feature.open-cluster-management.io/addon-search-collector=available
 ---
 apiVersion: policy.open-cluster-management.io/v1
 kind: PlacementBinding
