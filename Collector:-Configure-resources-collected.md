@@ -1,4 +1,4 @@
-Starting in ACM 2.5, users can control which resources are collected by search using allow/deny rules.
+Starting in ACM 2.5, you can control which resources are collected by search using allow/deny rules.
 
 ## Feature spec
 https://github.com/stolostron/search-collector#dev-preview-search-configurable-collection
