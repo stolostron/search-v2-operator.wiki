@@ -40,6 +40,11 @@ spec:
               objectDefinition:
                 apiVersion: v1
                 data:                 ## <-- Update this section
+                  AllowedResources: |-
+                    - apiGroups:
+                        - "*"
+                      resources:
+                        - "*"
                   DeniedResources: |-
                     - apiGroups:
                         - ""
