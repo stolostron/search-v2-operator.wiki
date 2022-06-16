@@ -5,8 +5,6 @@ https://github.com/stolostron/search-collector#dev-preview-search-configurable-c
 
 ## Distribute the search-collector-config to the managed clusters using a policy
 
-**LIMITATION: Currently this requires that the search-collector pod is restarted manually.**
-
 We can create a policy to distribute the search-collector-config to the managed clusters.
 In this example, we create a config to stop collecting the Kubernetes resource `secrets` from all clusters where the search add-on is available.
 
@@ -58,7 +56,7 @@ spec:
   remediationAction: enforce
 ```
 
-### Sample PlacementRule
+#### Sample PlacementRule
 
 Update the clusterSelector to match the clusters where you want to change the search config.
 
@@ -80,7 +78,7 @@ spec:
           - available
 ```
 
-### Sample PlacementBinding
+#### Sample PlacementBinding
 
 ```yaml
 apiVersion: policy.open-cluster-management.io/v1
@@ -94,6 +92,66 @@ placementRef:
   kind: PlacementRule
 subjects:
   - name: search-collector-config
+    apiGroup: policy.open-cluster-management.io
+    kind: Policy
+```
+
+## Restart the search collector add-on using a policy
+A current limitation is that the search add-on must be restarted to recognize a new search-collector-config. We can use a temporary policy to stop (scale down to 0) the search add-on in the managed clusters.
+
+**IMPORTANT: This policy only stops the search add-on so you must remove or disable the policy to allow the search add-on to start again.**
+
+#### Sample Policy
+
+```yaml
+apiVersion: policy.open-cluster-management.io/v1
+kind: Policy
+metadata:
+  name: temp-stop-search-addon
+  namespace: open-cluster-management-agent-addon
+spec:
+  disabled: false
+  policy-templates:
+    - objectDefinition:
+        apiVersion: policy.open-cluster-management.io/v1
+        kind: ConfigurationPolicy
+        metadata:
+          name: policy-pod
+        spec:
+          namespaceSelector:
+            exclude: []
+            include:
+              - open-cluster-management-agent-addon
+          object-templates:
+            - complianceType: musthave
+              objectDefinition:
+                apiVersion: apps/v1
+                kind: Deployment
+                metadata:
+                  name: klusterlet-addon-search
+                spec:
+                  replicas: 0
+          remediationAction: enforce
+          severity: low
+  remediationAction: enforce
+```
+
+#### Sample PlacementRule
+Use the same placement rule created above.
+
+#### Sample PlacementBinding
+```yaml
+apiVersion: policy.open-cluster-management.io/v1
+kind: PlacementBinding
+metadata:
+  name: temp-stop-search-addon-placement
+  namespace: open-cluster-management-agent-addon
+placementRef:
+  name: search-collector-config-placement
+  apiGroup: apps.open-cluster-management.io
+  kind: PlacementRule
+subjects:
+  - name: temp-stop-search-addon
     apiGroup: policy.open-cluster-management.io
     kind: Policy
 ```
