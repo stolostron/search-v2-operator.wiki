@@ -11,9 +11,10 @@ We can create a policy to distribute the search-collector-config to the managed 
 In this example, we create a config to stop collecting the Kubernetes resource `secrets` from all clusters where the search add-on is available.
 
 
-#### Sample Policy, PlacementRule, and PlacementBinding
+#### Sample Policy
+Update the AllowResources/DenyResources in the ConfigMap definition.
 
-```
+```yaml
 apiVersion: policy.open-cluster-management.io/v1
 kind: Policy
 metadata:
@@ -38,7 +39,7 @@ spec:
             - complianceType: musthave
               objectDefinition:
                 apiVersion: v1
-                data:
+                data:                 ## <-- Update this section
                   DeniedResources: |-
                     - apiGroups:
                         - ""
@@ -50,7 +51,13 @@ spec:
           remediationAction: inform
           severity: low
   remediationAction: enforce
----
+```
+
+### Sample PlacementRule
+
+Update the clusterSelector to match the clusters where you want to change the search config.
+
+```yaml
 apiVersion: apps.open-cluster-management.io/v1
 kind: PlacementRule
 metadata:
@@ -64,9 +71,13 @@ spec:
     matchExpressions:
       - key: cloud
         operator: In
-        values:
+        values:            ## <-- Update this section
           - feature.open-cluster-management.io/addon-search-collector=available
----
+```
+
+### Sample PlacementBinding
+
+```yaml
 apiVersion: policy.open-cluster-management.io/v1
 kind: PlacementBinding
 metadata:
