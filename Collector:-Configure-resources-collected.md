@@ -73,11 +73,11 @@ spec:
     - status: "True"
       type: ManagedClusterConditionAvailable
   clusterSelector:
-    matchExpressions:
-      - key: cloud
+    matchExpressions:                             ## <-- Update this section
+      - key: feature.open-cluster-management.io/addon-search-collector
         operator: In
-        values:                     ## <-- Update this section
-          - feature.open-cluster-management.io/addon-search-collector=available
+        values:
+          - available
 ```
 
 ### Sample PlacementBinding
