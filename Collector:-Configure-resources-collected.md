@@ -1,11 +1,16 @@
-Use an ACM policy to distribute the search-collector-config to the managed clusters.
+Starting in ACM 2.5, users can control which resources are collected by search using allow/deny rules.
+
+## Feature spec
+https://github.com/stolostron/search-collector#dev-preview-search-configurable-collection
+
+## Distribute the search-collector-config to the managed clusters using a policy
 
 **LIMITATION: Currently this requires that the search-collector pod is restarted manually.**
 
 In this example we want search to stop collecting the Kubernetes resource `secrets`.
 
 
-### Sample Policy, PlacementRule, and PlacementBinding
+#### Sample Policy, PlacementRule, and PlacementBinding
 
 ```
 apiVersion: policy.open-cluster-management.io/v1
