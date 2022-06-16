@@ -12,7 +12,7 @@ In this example, we create a config to stop collecting the Kubernetes resource `
 
 
 #### Sample Policy
-Update the AllowResources/DenyResources in the ConfigMap definition.
+Update the AllowResources and DenyResources in the ConfigMap definition.
 
 ```yaml
 apiVersion: policy.open-cluster-management.io/v1
@@ -39,7 +39,7 @@ spec:
             - complianceType: musthave
               objectDefinition:
                 apiVersion: v1
-                data:                 ## <-- Update this section
+                data:                     ## <-- Update this section
                   AllowedResources: |-
                     - apiGroups:
                         - "*"
@@ -76,7 +76,7 @@ spec:
     matchExpressions:
       - key: cloud
         operator: In
-        values:            ## <-- Update this section
+        values:                     ## <-- Update this section
           - feature.open-cluster-management.io/addon-search-collector=available
 ```
 
