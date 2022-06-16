@@ -10,7 +10,7 @@ In this example, we create a Policy with the configuration to stop collecting th
 
 
 #### Sample Policy
-Update the AllowResources and DenyResources in the ConfigMap definition.
+**Required:** Update the `AllowResources` and `DenyResources` in the ConfigMap definition. Look for comment in the sample.
 
 ```yaml
 apiVersion: policy.open-cluster-management.io/v1
@@ -58,7 +58,7 @@ spec:
 
 #### Sample PlacementRule
 
-Update the clusterSelector to match the clusters where you want to change the search config.
+**Optional:** Update the clusterSelector if you want to change which managed clusters will get updated. Look for comment in the sample.
 
 ```yaml
 apiVersion: apps.open-cluster-management.io/v1
@@ -79,7 +79,7 @@ spec:
 ```
 
 #### Sample PlacementBinding
-
+No changes are needed for this sample.
 ```yaml
 apiVersion: policy.open-cluster-management.io/v1
 kind: PlacementBinding
@@ -97,12 +97,12 @@ subjects:
 ```
 
 ## Restart the search collector add-on using a policy
-A current limitation is that the search add-on must be restarted to recognize a new search-collector-config. We can use a temporary policy to stop (scale down to 0) the search add-on in the managed clusters.
+A current limitation is that the search add-on pod must restart to recognize a new `search-collector-config`. We can use a temporary policy to stop (scale down to 0) the search add-on in the managed clusters.
 
 **IMPORTANT: This policy only stops the search add-on so you must remove or disable the policy to allow the search add-on to start again.**
 
 #### Sample Policy
-
+No changes are needed for this sample.
 ```yaml
 apiVersion: policy.open-cluster-management.io/v1
 kind: Policy
@@ -137,9 +137,10 @@ spec:
 ```
 
 #### Sample PlacementRule
-Use the same placement rule created above.
+Use the same PlacementRule created before.
 
 #### Sample PlacementBinding
+No changes are needed for this sample. You could also edit the PlacementBinding created before.
 ```yaml
 apiVersion: policy.open-cluster-management.io/v1
 kind: PlacementBinding
