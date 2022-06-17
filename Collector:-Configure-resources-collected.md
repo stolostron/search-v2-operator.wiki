@@ -16,7 +16,7 @@ In this example, we create a Policy with the configuration to stop collecting th
 apiVersion: policy.open-cluster-management.io/v1
 kind: Policy
 metadata:
-  name: search-collector-config
+  name: search-addon-config
 spec:
   disabled: false
   policy-templates:
@@ -24,12 +24,9 @@ spec:
         apiVersion: policy.open-cluster-management.io/v1
         kind: ConfigurationPolicy
         metadata:
-          name: search-collector-config
+          name: search-addon-config-policy
         spec:
           namespaceSelector:
-            exclude:
-              - kube-*
-              - openshift-*
             include:
               - open-cluster-management-agent-addon
           object-templates:
@@ -63,7 +60,7 @@ spec:
 apiVersion: apps.open-cluster-management.io/v1
 kind: PlacementRule
 metadata:
-  name: search-collector-config-placement
+  name: search-addon-config-placement
 spec:
   clusterConditions:
     - status: "True"
@@ -82,13 +79,13 @@ No changes are needed for this sample.
 apiVersion: policy.open-cluster-management.io/v1
 kind: PlacementBinding
 metadata:
-  name: search-collector-config-placement
+  name: search-addon-config-placement
 placementRef:
-  name: search-collector-config-placement
+  name: search-addon-config-placement
   apiGroup: apps.open-cluster-management.io
   kind: PlacementRule
 subjects:
-  - name: search-collector-config
+  - name: search-addon-config
     apiGroup: policy.open-cluster-management.io
     kind: Policy
 ```
