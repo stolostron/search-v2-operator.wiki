@@ -93,15 +93,13 @@ subjects:
 ## Restart the search add-on using a policy
 A current limitation is that the search add-on pod must restart to recognize a new `search-collector-config`. We can use a temporary policy to stop (scale down to 0) the search add-on in the managed clusters.
 
-**IMPORTANT: This policy only stops the search add-on so you must remove or disable the policy to allow the search add-on to start again.**
-
 #### Sample Policy
 No changes are needed for this sample.
 ```yaml
 apiVersion: policy.open-cluster-management.io/v1
 kind: Policy
 metadata:
-  name: temp-stop-search-addon
+  name: restart-search-addon
 spec:
   disabled: false
   policy-templates:
@@ -109,10 +107,9 @@ spec:
         apiVersion: policy.open-cluster-management.io/v1
         kind: ConfigurationPolicy
         metadata:
-          name: policy-pod
+          name: restart-search-addon
         spec:
           namespaceSelector:
-            exclude: []
             include:
               - open-cluster-management-agent-addon
           object-templates:
@@ -125,6 +122,8 @@ spec:
                 spec:
                   replicas: 0
           remediationAction: enforce
+          evaluationInterval:
+            compliant: never
           severity: low
   remediationAction: enforce
 ```
@@ -138,13 +137,13 @@ No changes are needed for this sample. You could also edit the PlacementBinding 
 apiVersion: policy.open-cluster-management.io/v1
 kind: PlacementBinding
 metadata:
-  name: temp-stop-search-addon-placement
+  name: restart-search-addon-placement
 placementRef:
-  name: search-collector-config-placement
+  name: search-addon-config-placement
   apiGroup: apps.open-cluster-management.io
   kind: PlacementRule
 subjects:
-  - name: temp-stop-search-addon
+  - name: restart-search-addon
     apiGroup: policy.open-cluster-management.io
     kind: Policy
 ```
