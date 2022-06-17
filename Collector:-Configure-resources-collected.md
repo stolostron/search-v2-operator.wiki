@@ -64,7 +64,6 @@ apiVersion: apps.open-cluster-management.io/v1
 kind: PlacementRule
 metadata:
   name: search-collector-config-placement
-  namespace: open-cluster-management-agent-addon
 spec:
   clusterConditions:
     - status: "True"
@@ -84,7 +83,6 @@ apiVersion: policy.open-cluster-management.io/v1
 kind: PlacementBinding
 metadata:
   name: search-collector-config-placement
-  namespace: open-cluster-management-agent-addon
 placementRef:
   name: search-collector-config-placement
   apiGroup: apps.open-cluster-management.io
@@ -107,7 +105,6 @@ apiVersion: policy.open-cluster-management.io/v1
 kind: Policy
 metadata:
   name: temp-stop-search-addon
-  namespace: open-cluster-management-agent-addon
 spec:
   disabled: false
   policy-templates:
@@ -145,7 +142,6 @@ apiVersion: policy.open-cluster-management.io/v1
 kind: PlacementBinding
 metadata:
   name: temp-stop-search-addon-placement
-  namespace: open-cluster-management-agent-addon
 placementRef:
   name: search-collector-config-placement
   apiGroup: apps.open-cluster-management.io
