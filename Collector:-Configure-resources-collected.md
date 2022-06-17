@@ -17,7 +17,6 @@ apiVersion: policy.open-cluster-management.io/v1
 kind: Policy
 metadata:
   name: search-collector-config
-  namespace: open-cluster-management-agent-addon
 spec:
   disabled: false
   policy-templates:
