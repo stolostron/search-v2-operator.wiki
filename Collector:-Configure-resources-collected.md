@@ -41,9 +41,20 @@ spec:
                         - "*"
                   DeniedResources: |-
                     - apiGroups:
-                        - ""
+                        - "*"
                       resources:
                         - secrets
+                        - groups
+                        - configmaps
+                        - serviceaccounts
+                        - rolebindings
+                        - clusterroles
+                        - apirequestcounts
+                        - images
+                        - replicasets
+                        - clusterrolebindings
+                        - serviceentries
+                        - podnetworkconnectivitychecks
                 kind: ConfigMap
                 metadata:
                   name: search-collector-config
