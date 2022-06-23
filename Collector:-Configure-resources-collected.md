@@ -30,7 +30,7 @@ spec:
             include:
               - open-cluster-management-agent-addon
           object-templates:
-            - complianceType: musthave
+            - complianceType: mustonlyhave
               objectDefinition:
                 apiVersion: v1
                 data:                     ## <-- Update this section
