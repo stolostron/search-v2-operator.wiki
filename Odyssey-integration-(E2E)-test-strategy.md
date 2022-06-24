@@ -1,10 +1,10 @@
-## Integration (E2E) test goals
+## Odyssey integration (E2E) test goals
 
 Integration tests must be automated.  
 Test automation must run **before** publishing the search operator bundle. The same automation will be used in the canary tests.  
 Tests reliability must be the top priority. Unreliable, flaky, or false positive errors diminish the value of automation. (Quality over quantity).    
 
-## Integration test outline
+## Integration (E2E) test outline
 
 #### Operator deployment and configuration
   - Operator installs all components using default settings (P1)
