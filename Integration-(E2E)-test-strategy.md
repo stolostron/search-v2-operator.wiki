@@ -1,8 +1,10 @@
 ## Odyssey integration (E2E) test goals
 
-Integration tests must be automated.  
-Test automation must run **before** publishing the search operator bundle. The same automation will be used in the canary tests.  
-Tests reliability must be the top priority. Unreliable, flaky, or false positive errors diminish the value of automation. (Quality over quantity).    
+- Integration tests must be automated.
+- Tests reliability must be the top priority. Unreliable, flaky, or false positive errors diminish the value of automation. (Quality over quantity).
+- Automation must run **before** publishing the search operator bundle to validate that all search components in the bundle work. 
+- A subset of the tests will run in the canary to validate that all search components work when integrated with ACM.
+    
 
 ## Integration (E2E) test outline
 
