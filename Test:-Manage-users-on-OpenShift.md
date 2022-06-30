@@ -7,7 +7,9 @@
   ```
 
 - From the OCP console register the new Identity Provider and provide the `users.htpasswd` file.
+  > **NOTE:** It may take a few minutes for the new Identity Provider to be available.
 
-- Login with the user.
+- In the OCP login page select the new identity provider (htpasswd) and login with the user.
+  > **PRO TIP:** Use an incognito browser window so you can log with the kubeadmin in another browser window.
 
 - With the kubeadmin user, assign roles to the user.
