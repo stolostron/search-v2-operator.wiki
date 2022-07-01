@@ -1,4 +1,4 @@
-Data obtained running our Locust tests
+Data obtained running Locust tests from Jorge's laptop/home.
 
 # July 1
 
