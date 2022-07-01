@@ -7,9 +7,11 @@ Data obtained running Locust tests from Jorge's laptop/home.
 - Initial load, only local cluster added before.
 
 
-Environment                         |# reqs |# fails |   Avg  | Min | Max |Median | req/s | failures/s
------------------------------------ |------ |------  |------- |---- |-----|-------|-------|------------
- GP3 storage                        | 20    |0(0.00%)| 1111   | 736 |1418 | 1100  | 1.98  |  0.00
+Environment                         |# reqs | # fails |  Avg   | Min | Max |Median | req/s | failures/s
+----------------------------------- |------ | ------  |------- |---- |-----|-------|-------|------------
+**GP3 storage**                     | 20    |0(0.00%) | 1111   | 736 |1418 | 1100  | 1.98  |  0.00                                                                           
+.                                   | 100   | 0(0.00%)| 1240   | 844 |3574 | 1200  | 1.98  |  0.00
+
 
 
 ## User queries (search-api)
