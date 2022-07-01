@@ -6,15 +6,12 @@ Data obtained running Locust tests from Jorge's laptop/home.
 - Initial load, only local cluster added before.
 - Small clusters with 5k resources. (2 new per second)
 
-
-
 Environment                         |# reqs | # fails |  Avg   | Min | Max |Median | req/s | failures/s
 ----------------------------------- |------ | ------  |------- |---- |-----|-------|-------|------------
 **GP3**                             | 20    | 0(0.00%)| 1111   | 736 |1418 | 1100  | 1.98  |  0.00                                                                           
 **GP3**                             | 100   | 0(0.00%)| 1240   | 844 |3574 | 1200  | 1.98  |  0.00
 **IO2 (20000 IOPS)**                | 20    | 0(0.00%)| 983    | 721 |1396 | 910   | 1.99  |  0.00
-**IO2 (20000 IOPS)**                | 100   |
-
+**IO2 (20000 IOPS)**                | 100   | 0(0.00%)| 2849   | 733 |14882| 1200  | 1.98  |  0.00
 
 
 ## User queries (search-api)
