@@ -15,9 +15,13 @@
   - Validate all configuration options exposed by the operator (P3)
   - Migration and uninstall (P3)
 
+Ticket: https://github.com/stolostron/acm-qe/issues/1536
+
 #### Add-on deployment and configuration
   - Verify the search add-on is deployed in managed cluster and sends data to the hub (P1)
   - Verify the search add-on can be configured to include or exclude specific resources. (P2)
+
+Ticket: https://github.com/stolostron/acm-qe/issues/1537
 
 #### API returns correct data
 > API tests are automated using [jest](https://jestjs.io/).
@@ -26,6 +30,8 @@
   - Verify results only show authorized resources for the user. (P1)
   - Verify relationships are resolved. (P1)
   - Verify searches using operators like [!, <, >, <=, >= ] (P2)
+
+Ticket: https://github.com/stolostron/acm-qe/issues/1538
 
 #### Console search UI
 > UI tests are automated using [Cypress](https://www.cypress.io/) and must focus on presentation, not data integrity. 
