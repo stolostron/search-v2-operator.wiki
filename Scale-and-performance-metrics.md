@@ -1,10 +1,11 @@
-Data obtained running Locust tests from Jorge's laptop/home.
+Data obtained running Locust tests from Jorge's laptop/home. All response times are in milliseconds.
 
 # July 1
 
 ## Data ingestion (search-indexer)
 - Initial load, only local cluster added before.
 - Small clusters with 5k resources. (2 new per second)
+
 
 Environment                         |# reqs | # fails |  Avg   | Min | Max |Median | req/s | failures/s
 ----------------------------------- |------ | ------  |------- |---- |-----|-------|-------|------------
