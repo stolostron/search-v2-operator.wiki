@@ -64,3 +64,15 @@ io2 - searchComplete             |36     |0(0.00%)| 1546   | 538  |4227  |1400 |
 io2 - searchRelatedCount         |41     |0(0.00%)| 9754   | 3486 |24846 |7000 | 0.22   | 0.00
 io2 - searchRelatedItems         |25     |0(0.00%)| 21804  | 11660|52084 |18000| 0.13   | 0.00
 **io2 - Aggregated**             |205    |0(0.00%)| 5546   | 239  |52084 |1500 | 1.08   | 0.00
+
+### With 100 small managed clusters on Crunchy DB (July 7)
+Environment - operation |# reqs |# fails |   Avg  | Min | Max |Median | req/s | failures/s
+-------------------------------- |------ |------  |------- |---- |-----|-------|-------|------------
+**GP2 storage**                  ||||||
+gp2 - searchByCount              | 67     |0(0.00%) |    820|     227|    2851|    640 |    0.13|        0.00
+gp2 - searchByFilter             | 68     |0(0.00%) |    200|      77|     636|    180 |    0.14|        0.00
+gp2 - searchByKeyword            | 75     |0(0.00%) |    300|     118|     831|    260 |    0.15|        0.00
+gp2 - searchComplete             | 64     |0(0.00%) |    564|     274|    1558|    500 |    0.13|        0.00
+gp2 - searchRelatedCount         | 71     |0(0.00%) |   7603|    3997|   19633|   7600 |    0.14|        0.00
+gp2 - searchRelatedItems         | 71     |0(0.00%) |   8192|    3743|   16931|   8000 |    0.14|        0.00
+**gp2 - Aggregated**             |416     |0(0.00%) |   3001|      77|   19633|    580 |    0.83|        0.00
