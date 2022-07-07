@@ -32,6 +32,19 @@ gp3 - searchRelatedCount         |36     |0(0.00%)| 395    |242  | 679 | 360   |
 gp3 - searchRelatedItems         |34     |0(0.00%)| 2730   |2228 |3930 | 2600  | 0.43  |  0.00
 **gp3 - Aggregated**             |204    |0(0.00%)| 681    |86   |3930 | 260   | 2.60  |  0.00
 
+### With 20 small managed clusters on Crunchy DB (July 7)
+Environment - operation |# reqs |# fails |   Avg  | Min | Max |Median | req/s | failures/s
+-------------------------------- |------ |------  |------- |---- |-----|-------|-------|------------
+**GP2 storage**                  ||||||
+gp2 - searchByCount              |109     |0(0.00%)|    139|     79|    523|   120 |    0.22|       0.00
+gp2 - searchByFilter             | 99     |0(0.00%)|    181|    135|    338|   160 |    0.20|       0.00
+gp2 - searchByKeyword            |119     |0(0.00%)|    171|    119|    570|   150 |    0.24|       0.00
+gp2 - searchComplete             |128     |0(0.00%)|    102|     66|    760|    77 |    0.26|       0.00
+gp2 - searchRelatedCount         |115     |0(0.00%)|   2120|   1829|   3253|  2100 |    0.23|       0.00
+gp2 - searchRelatedItems         |102     |0(0.00%)|   2132|   1790|   3392|  2100 |    0.20|       0.00
+**gp2 - Aggregated**             |672     |0(0.00%)|    785|     66|   3392|    160|    1.35|       0.00
+
+
 ### With 100 small managed clusters
 
 Environment - operation          |# reqs |# fails |   Avg  | Min | Max |Median | req/s | failures/s
