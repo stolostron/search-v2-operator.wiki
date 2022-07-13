@@ -4,7 +4,7 @@ Data obtained running Locust jobs on cluster. All response times are in millisec
 
 ## User queries (search-api)
 
-- 100 users (1 new per second)
+- 5 users (1 new per second)
 - LIMIT of 1000 resources
 
 ### With 20 small managed clusters on Crunchy DB (July 7)
