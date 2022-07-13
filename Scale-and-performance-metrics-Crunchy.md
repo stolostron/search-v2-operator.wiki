@@ -86,13 +86,13 @@ searchRelatedItems               | 70     |0(0.00%) |   7729   | 3316|   18058| 
 Environment - operation |# reqs |# fails |   Avg  | Min | Max |Median | req/s | failures/s
 ------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
 **GP2 storage**                  ||||||
-searchByCount                                              123|     0(0.00%) |    341|     214|    1036|    300 |    0.25|        0.00
-searchByFilter                                             140|     0(0.00%) |     89|      63|     238|     81 |    0.28|        0.00
-searchByKeyword                                            121|     0(0.00%) |    167|     110|     551|    150 |    0.24|        0.00
-searchComplete                                             138|     0(0.00%) |    369|     297|     775|    330 |    0.28|        0.00
-searchRelatedCount                                         120|     0(0.00%) |    234|      66|     898|    240 |    0.24|        0.00
-searchRelatedItems                                         128|     0(0.00%) |    223|      66|     766|    240 |    0.26|        0.00
-**Aggregated**             						           770|     0(0.00%) |    237|      63|    1036|    240 |    1.54|        0.00
+searchByCount                 |123|     0(0.00%) |    341|     214|    1036|    300 |    0.25|        0.00
+searchByFilter                |140|     0(0.00%) |     89|      63|     238|     81 |    0.28|        0.00
+searchByKeyword               |121|     0(0.00%) |    167|     110|     551|    150 |    0.24|        0.00
+searchComplete                |138|     0(0.00%) |    369|     297|     775|    330 |    0.28|        0.00
+searchRelatedCount            |120|     0(0.00%) |    234|      66|     898|    240 |    0.24|        0.00
+searchRelatedItems            |128|     0(0.00%) |    223|      66|     766|    240 |    0.26|        0.00
+**Aggregated**             	  |770|     0(0.00%) |    237|      63|    1036|    240 |    1.54|        0.00
 
 
 Best times seems to be with materialized view (MV) and 3 indexes - composite unique index(on sourceid, destid, edgetype) and index on sourceid and  destid
