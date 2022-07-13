@@ -4,7 +4,7 @@ Here, the api uses materialized view (MV) with 3 indexes for reltionship queries
 
 ## User queries (search-api)
 
-- 5 users (1 new per second)
+- 5 users (5 new per second)
 - LIMIT of 1000 resources
 
 ### With 100 small managed clusters on Postgres DB (July 11)
@@ -58,6 +58,21 @@ searchComplete             | 115| 0(0.00%) |   2060| 1487 | 3820| 1800 |    0.23
 searchRelatedCount         | 104| 0(0.00%) |    442|  222 | 1669|  320 |    0.21 |  0.00
 searchRelatedItems         |  98| 0(0.00%) |    400|  231 | 1247|  310 |    0.20 |  0.00
 **Aggregated**             | 647| 0(0.00%) |    876|   74 | 5492|  360 |    1.29 |  0.00
+
+### With gp2 PVC - with shared buffer shared buffer 128MB; 600 clusters (2M records)
+#### 20 users (20 new per second)
+Environment - operation |# reqs |# fails |   Avg  | Min | Max |Median | req/s | failures/s
+-------------------------------- |------ |------  |------- |---- |-----|-------|-------|------------
+**GP2 storage**                  |x|x|x|x|x|
+searchByCount             | 218| 0(0.00%) |   8212| 2805|  19322|  7600 | 0.44|0.00
+searchByFilter            | 210| 0(0.00%) |   1962|   84|  10988|  1700 | 0.42|0.00
+searchByKeyword           | 212| 0(0.00%) |   2255|  164|   7412|  1800 | 0.42|0.00
+searchComplete            | 227| 0(0.00%) |   7664| 2108|  15849|  7400 | 0.46|0.00
+searchRelatedCount        | 221| 0(0.00%) |   3558|  419|  16920|  3300 | 0.44|0.00
+searchRelatedItems        | 221| 0(0.00%) |   3700|  248|  13461|  3300 | 0.44|0.00
+**Aggregated**            |1309| 0(0.00%) |   4602|   84|  19322|  3800 | 2.62|0.00
+
+
 
 Here, the worst performing queries either use ILIKE compariosn for case-insensitive comparison on property KIND or is querying a property with no index.
 
