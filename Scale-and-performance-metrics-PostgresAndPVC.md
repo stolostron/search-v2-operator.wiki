@@ -19,6 +19,18 @@ searchRelatedCount        |  78|     0(0.00%) |   4710|    3310|    7345|   4600
 searchRelatedItems        |  77|     0(0.00%) |   4746|    3245|    6836|   4700 |    0.15|       0.00
 **Aggregated**            | 467|     0(0.00%) |   2356|     220|    7345|   1700 |    0.94|       0.00
 
+Response time percentiles (approximated)
+Type   |  Name                                      |50% |   66%  |  75% |   80% |   90% |   95% |   98%|    99%|  99.9%| 99.99% |  100%| # reqs
+--------|-------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /searchapi/graphql?op=searchByCount        |    470|   550|   600|   620|   750|  1100|  1200|  1300|  1300|  1300|  1300|    84
+POST     /searchapi/graphql?op=searchByFilter       |   1400|  1500|  1600|  1600|  1900|  2000|  2400|  2500|  2500|  2500|  2500|    81
+POST     /searchapi/graphql?op=searchByKeyword      |   2300|  2500|  2800|  3000|  3300|  3600|  3800|  4100|  4100|  4100|  4100|    70
+POST     /searchapi/graphql?op=searchComplete       |    490|   610|   670|   690|   980|  1200|  1400|  1500|  1500|  1500|  1500|    77
+POST     /searchapi/graphql?op=searchRelatedCount   |   4700|  4900|  5200|  5200|  5800|  6500|  6800|  7300|  7300|  7300|  7300|    78
+POST     /searchapi/graphql?op=searchRelatedItems   |   4700|  5000|  5300|  5400|  5900|  6500|  6500|  6800|  6800|  6800|  6800|    77
+--------|-------------------------------------------|-------|------|------|------|------|------|------|------|------|------|------|-----
+         Aggregated                                 |   1700|  3300|  4100|  4500|  5100|  5600|  6300|  6500|  7300|  7300|  7300|   467
+
 
 ### Increased shared buffer to 128MB
 Environment - operation |# reqs |# fails |   Avg  | Min | Max |Median | req/s | failures/s
@@ -33,8 +45,20 @@ searchRelatedItems         | 130 |    0(0.00%) |    264 |     72|     740|    26
 **Aggregated**             | 789 |    0(0.00%) |    244 |     65|     957|    250 |    1.58|        0.00
 
 
+Response time percentiles (approximated)
+Type   |  Name                                      |50% |   66%  |  75% |   80% |   90% |   95% |   98%|    99%|  99.9%| 99.99% |  100%| # reqs
+--------|-------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /searchapi/graphql?op=searchByCount     | 280    |300  | 330 | 350  | 420  | 490 | 580 | 590  | 660  | 660 | 660  | 113
+POST     /searchapi/graphql?op=searchByFilter    |  91    |100  | 120 | 150  | 240  | 320 | 370 | 420  | 550  | 550 | 550  | 146
+POST     /searchapi/graphql?op=searchByKeyword   | 150    |170  | 180 | 200  | 280  | 310 | 410 | 690  | 710  | 710 | 710  | 126
+POST     /searchapi/graphql?op=searchComplete    | 310    |330  | 350 | 370  | 430  | 450 | 560 | 640  | 690  | 690 | 690  | 118
+POST     /searchapi/graphql?op=searchRelatedCount| 270    |300  | 330 | 350  | 450  | 560 | 640 | 790  | 960  | 960 | 960  | 156
+POST     /searchapi/graphql?op=searchRelatedItems| 260    |280  | 290 | 310  | 370  | 490 | 570 | 670  | 740  | 740 | 740  | 130
+--------|----------------------------------------|--------|-----|-----|------|------|-----|-----|------|------|-----|------|-----
+         Aggregated                              | 250    290   |310  |320   |380   |450  |580  |670   |960   |960  |960   |789
 
-### With gp2 PVC - with shared buffer shared buffer 128MB
+
+### With gp2 PVC - with shared buffer 128MB
 Environment - operation |# reqs |# fails |   Avg  | Min | Max |Median | req/s | failures/s
 -------------------------------- |------ |------  |------- |---- |-----|-------|-------|------------
 **GP2 storage**                  |x|x|x|x|x|
@@ -46,7 +70,19 @@ searchRelatedCount         | 127|  0(0.00%) |    294|    223|     681|   260 |  
 searchRelatedItems         | 118|  0(0.00%) |    291|    223|     646|   270 |    0.24|  0.00
 **Aggregated**             | 769|  0(0.00%) |    265|     77|     876|   260 |    1.54|  0.00
 
-### With gp2 PVC - with shared buffer shared buffer 128MB; 600 clusters (2M records)
+Response time percentiles (approximated)
+Type     Name                                         |     50%|   66%|   75%|   80%|   90%|   95%|   98%|   99%| 99.9%|99.99%|  100%|# reqs
+--------|---------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /searchapi/graphql?op=searchByCount          |     260|   300|   330|   360|   420|   450|   520|   520|   530|   530|   530|   126
+POST     /searchapi/graphql?op=searchByFilter         |     230|   260|   300|   310|   410|   530|   640|   650|   760|   760|   760|   115
+POST     /searchapi/graphql?op=searchByKeyword        |     140|   150|   160|   170|   230|   280|   370|   420|   670|   670|   670|   147
+POST     /searchapi/graphql?op=searchComplete         |     290|   310|   340|   350|   380|   460|   630|   850|   880|   880|   880|   136
+POST     /searchapi/graphql?op=searchRelatedCount     |     260|   290|   310|   330|   410|   480|   530|   560|   680|   680|   680|   127
+POST     /searchapi/graphql?op=searchRelatedItems     |     270|   300|   310|   330|   360|   440|   530|   630|   650|   650|   650|   118
+--------|---------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                   |     260|   280|   300|   320|   380|   450|   530|   640|   880|   880|   880|   769
+
+### With gp2 PVC - with shared buffer 128MB; 600 clusters (2M records)
 
 Environment - operation |# reqs |# fails |   Avg  | Min | Max |Median | req/s | failures/s
 -------------------------------- |------ |------  |------- |---- |-----|-------|-------|------------
@@ -59,7 +95,19 @@ searchRelatedCount         | 104| 0(0.00%) |    442|  222 | 1669|  320 |    0.21
 searchRelatedItems         |  98| 0(0.00%) |    400|  231 | 1247|  310 |    0.20 |  0.00
 **Aggregated**             | 647| 0(0.00%) |    876|   74 | 5492|  360 |    1.29 |  0.00
 
-### With gp2 PVC - with shared buffer shared buffer 128MB; 600 clusters (2M records)
+Response time percentiles (approximated)
+Type     Name                                     |     50%|   66%|   75%|   80%|   90%|   95%|   98%|   99%| 99.9%|99.99%|  100%|# reqs
+--------|-----------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /searchapi/graphql?op=searchByCount      |    1800|  2000|  2200|  2400|  3200|  3900|  5000|  5500|  5500|  5500|  5500|    98
+POST     /searchapi/graphql?op=searchByFilter     |     100|   130|   160|   190|   270|   310|   450|   620|   630|   630|   630|   131
+POST     /searchapi/graphql?op=searchByKeyword    |     160|   210|   260|   330|   420|   510|   570|   990|  1100|  1100|  1100|   101
+POST     /searchapi/graphql?op=searchComplete     |    1800|  2100|  2400|  2500|  2900|  3400|  3600|  3700|  3800|  3800|  3800|   115
+POST     /searchapi/graphql?op=searchRelatedCount |     330|   420|   530|   580|   810|   980|  1400|  1500|  1700|  1700|  1700|   104
+POST     /searchapi/graphql?op=searchRelatedItems |     320|   420|   490|   540|   690|   780|  1200|  1200|  1200|  1200|  1200|    98
+--------|-----------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                               |     360|  1100|  1600|  1700|  2100|  2600|  3400|  3700|  5500|  5500|  5500|   647
+
+### With gp2 PVC - with shared buffer 128MB; 600 clusters (2M records/resources)
 #### 20 users (20 new per second)
 Environment - operation |# reqs |# fails |   Avg  | Min | Max |Median | req/s | failures/s
 -------------------------------- |------ |------  |------- |---- |-----|-------|-------|------------
@@ -72,14 +120,25 @@ searchRelatedCount        | 221| 0(0.00%) |   3558|  419|  16920|  3300 | 0.44|0
 searchRelatedItems        | 221| 0(0.00%) |   3700|  248|  13461|  3300 | 0.44|0.00
 **Aggregated**            |1309| 0(0.00%) |   4602|   84|  19322|  3800 | 2.62|0.00
 
+Response time percentiles (approximated)
+Type     Name                                     |     50%|   66%|   75%|   80%|   90%|   95%|   98%|   99%| 99.9%|99.99%|  100%|# reqs
+--------|-----------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /searchapi/graphql?op=searchByCount      |    7700|  9100| 10000| 11000| 13000| 15000| 16000| 17000| 19000| 19000| 19000|   218
+POST     /searchapi/graphql?op=searchByFilter     |    1700|  2300|  2500|  2700|  3800|  5100|  7000|  8700| 11000| 11000| 11000|   210
+POST     /searchapi/graphql?op=searchByKeyword    |    1900|  2600|  3200|  3500|  4300|  5300|  6000|  7000|  7400|  7400|  7400|   212
+POST     /searchapi/graphql?op=searchComplete     |    7400|  8300|  8900|  9300| 10000| 12000| 12000| 13000| 16000| 16000| 16000|   227
+POST     /searchapi/graphql?op=searchRelatedCount |    3300|  4000|  4700|  4900|  6500|  7400|  9800| 10000| 17000| 17000| 17000|   221
+POST     /searchapi/graphql?op=searchRelatedItems |    3300|  4200|  4700|  5200|  7000|  8200| 10000| 11000| 13000| 13000| 13000|   221
+--------|-----------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                               |    3800|  5500|  6800|  7400|  9200| 11000| 13000| 15000| 19000| 19000| 19000|  1309
 
 
-Here, the worst performing queries either use ILIKE compariosn for case-insensitive comparison on property KIND or is querying a property with no index.
+Here, the worst performing queries either use ILIKE comparison for case-insensitive comparison on property KIND or is querying a property with no index.
 
 SearchComplete Query: SELECT DISTINCT "data"->>'name' FROM "search"."resources" WHERE ("data"->>'name' IS NOT NULL) ORDER BY "data"->>'name' ASC LIMIT 1000
 
 searchByCount Query: SELECT COUNT("uid") FROM "search"."resources" WHERE ("data"->>'kind' ILIKE ANY ('{"Pod"}'))
 
 
-Recommendation: Use materialized view with index on sourceid, destid instead of view (current) for relations query. We can read concurrently from the materialized view while it is updating.
+Recommendation: Use materialized view with index on sourceid, destid instead of view (current) for relations query. We can read concurrently from the materialized view while it is updating.  
 Unknown: Cost of refreshing materialized views when underlying table is updated. 
