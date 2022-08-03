@@ -137,4 +137,52 @@ searchByCount Query: SELECT COUNT("uid") FROM "search"."resources" WHERE ("data"
 
 
 Recommendation: Use materialized view with index on sourceid, destid instead of view (current) for relations query. We can read concurrently from the materialized view while it is updating.  
-Unknown: Cost of refreshing materialized views when underlying table is updated. 
+Unknown: RBAC and Cost of refreshing materialized views when underlying table is updated. 
+
+### With AWS RDS external DB; 600 SNO clusters (~3M records/resources)
+#### 5 users (5 new per second)
+Environment - operation                               | # reqs|     # fails |    Avg|    Min|    Max|   Med |   req/s| failures/s
+------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+searchByCount                                         |     83|    0(0.00%) |   1661|   1185|   4825|  1400 |    0.17|       0.00
+searchByFilter                                        |    100|    0(0.00%) |    176|    107|    865|   160 |    0.20|       0.00
+searchByKeyword                                       |     94|    0(0.00%) |    209|    156|    469|   180 |    0.19|       0.00
+searchComplete                                        |    108|    0(0.00%) |   4681|   3181|  16628|  4000 |    0.22|       0.00
+searchRelatedCount                                    |    111|    0(0.00%) |    102|     75|    876|    82 |    0.22|       0.00
+searchRelatedItems                                    |     98|    0(0.00%) |    109|     75|    867|    80 |    0.20|       0.00
+**Aggregated**                                        |    594|    0(0.00%) |   1183|     75|  16628|   170 |    1.19|       0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /searchapi/graphql?op=searchByCount                                                  1400   1500   1700   1900   2300   3600   4400   4800   4800   4800   4800     83
+POST     /searchapi/graphql?op=searchByFilter                                                  160    160    180    180    220    310    480    870    870    870    870    100
+POST     /searchapi/graphql?op=searchByKeyword                                                 180    200    220    240    300    340    440    470    470    470    470     94
+POST     /searchapi/graphql?op=searchComplete                                                 4000   4400   4800   5000   6200   9900  12000  13000  17000  17000  17000    108
+POST     /searchapi/graphql?op=searchRelatedCount                                               82     85     90     98    140    160    250    470    880    880    880    111
+POST     /searchapi/graphql?op=searchRelatedItems                                               80     82     87     92    170    190    870    870    870    870    870     98
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            170    400   1400   2200   4000   4700   5900   9900  17000  17000  17000    594
+
+### With postgres with pvc (gp2); 600 SNO clusters (~3M records/resources), shared buffer 128MB
+#### 5 users (5 new per second)
+Environment - operation                               | # reqs|     # fails |    Avg|    Min|    Max|   Med |   req/s| failures/s
+------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+searchByCount                                         |     72|    0(0.00%) |   5657|   2005|  11602|  4700 |    0.15|       0.00
+searchByFilter                                        |     60|    0(0.00%) |    263|     81|   1905|   210 |    0.12|       0.00
+searchByKeyword                                       |     61|    0(0.00%) |    435|    148|   1760|   310 |    0.12|       0.00
+searchComplete                                        |     67|    0(0.00%) |  10853|   4969|  26280|  9800 |    0.14|       0.00
+searchRelatedCount                                    |     66|    0(0.00%) |    774|    221|   5738|   560 |    0.13|       0.00
+searchRelatedItems                                    |     70|    0(0.00%) |    654|    224|   5176|   530 |    0.14|       0.00
+Aggregated                                            |    396|    0(0.00%) |   3216|     81|  26280|   660 |    0.80|       0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /searchapi/graphql?op=searchByCount                                                  4700   6500   8200   8500  10000  11000  11000  12000  12000  12000  12000     72
+POST     /searchapi/graphql?op=searchByFilter                                                  220    250    290    320    540    680    690   1900   1900   1900   1900     60
+POST     /searchapi/graphql?op=searchByKeyword                                                 310    420    500    560    840   1400   1400   1800   1800   1800   1800     61
+POST     /searchapi/graphql?op=searchComplete                                                 9800  11000  12000  12000  21000  23000  25000  26000  26000  26000  26000     67
+POST     /searchapi/graphql?op=searchRelatedCount                                              580    660    720    780   1300   1800   4100   5700   5700   5700   5700     66
+POST     /searchapi/graphql?op=searchRelatedItems                                              550    660    750    830    940   1100   1600   5200   5200   5200   5200     70
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            660   2700   5100   6800  10000  11000  18000  23000  26000  26000  26000    396
