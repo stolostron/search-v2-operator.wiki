@@ -10,13 +10,8 @@ And what is coming in next the added ability to query what has changed around a 
 
 # Architecture Diagram
 
-```
+![Architecture Diagram](https://github.com/stolostron/search-v2-operator/blob/jorge/architecture-diagram/docs/search-architecture-diagram.png)
 
-
-TODO: Add updated architecture diagram here.
-
-
-```
 
 ## Components
 
