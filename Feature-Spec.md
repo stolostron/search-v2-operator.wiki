@@ -9,7 +9,7 @@ And what is coming in next the added ability to query what has changed around a 
 
 
 # Architecture Diagram
-
+**Note: Image is outdated.**
 ![Architecture Diagram](https://github.com/stolostron/search-v2-operator/blob/jorge/architecture-diagram/docs/search-architecture-diagram.png)
 
 
