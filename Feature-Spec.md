@@ -1,5 +1,12 @@
 # Overview
-Open Cluster Management makes it easy for users to create and manage a large number of Kubernetes clusters. The search feature helps users easily find, access, and edit resources in the managed clusters from a central place.
+Open Cluster Management makes it easy for users to create and manage a large number of Kubernetes clusters. The search feature helps users easily find, access, and edit resources in the managed clusters from a central place. Search creates an API to Query which is optimized for management of all these resource sprawl from one central place without having to log into these individual Kubernetes API Servers. We aggregate all information in one place and track relationships between them.
+
+Let think about a concrete example:
+Developers have created an application that spreads across multiple clusters. And they have followed the good Kubernetes practice of labelling them properly. Now you have to manage these applications and want to know about the pods or services etc that comprise this in entirety from one single place. This API helps you do that. And then when you find out that one of the pods is not healthy, you want to look at the related ConfigMaps because you suspect that it may not have the right content. You can do it all in one place using the API.
+
+And what is coming in next the added ability to query what has changed around a service in a given time window. As of now, we can only see what new resources have been created. Capturing change is next. Concretely after you get an alert that a service is not performing, you can query the API and find out what all things changed around this service in that time window. And the answer could be - a secret was changed or replica count of pod was changed. 
+
+
 
 # Architecture Diagram
 
