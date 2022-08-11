@@ -8,7 +8,7 @@ And what is coming in next the added ability to query what has changed around a 
 
 # Architecture
 
-![Architecture Diagram](https://github.com/stolostron/search-v2-operator/blob/jorge/architecture-diagram/docs/Search-Architecture-Diagram.jpeg)
+![Architecture Diagram](https://github.com/stolostron/search-v2-operator/blob/main/docs/Search-Architecture-Diagram.jpeg)
 
 ## Components
 
