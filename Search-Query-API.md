@@ -38,6 +38,9 @@ The Search API is protected using Kubernetes authentication. You must obtain you
 Add the header `Authorization: "Bearer {{your-api-token}}"`.
 <img width="1539" alt="image" src="https://user-images.githubusercontent.com/4671325/169152609-fa5dcec8-ea87-438b-8273-3dc434d4ae85.png">
 
+Postman example: Note that this is a `POST` request.
+<img width="1095" alt="image" src="https://user-images.githubusercontent.com/32376120/184963301-d306b998-70fc-452a-9b1f-9b0b320d2dcb.png">
+
 ## Sample Queries
 
 1. Search for deployments:  
