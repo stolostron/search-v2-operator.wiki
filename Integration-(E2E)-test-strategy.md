@@ -15,7 +15,6 @@
   - Validate all configuration options exposed by the operator (P3)
   - Migration and uninstall (P3) (No data migration is supported, ACM upgrading from 2.6 to 2.7 should report to Postgres, when Search is disabled in MCH, 'search' should be properly uninstalled)
   - When Search CR is updated, MCH operator should not overwrite that config
-  - 
 
 Ticket: https://github.com/stolostron/acm-qe/issues/1536
 
