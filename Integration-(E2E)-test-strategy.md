@@ -53,3 +53,6 @@ Scenarios for data variations such as RBAC, managed clusters, or resource editin
 #### Error Scenarios
 > These must be excluded from canary tests because it will affect other tests running in the cluster.
   - Overview page renders in a degraded mode if it can't resolve the search query.
+
+#### More:
+https://github.com/stolostron/backlog/issues/22937
