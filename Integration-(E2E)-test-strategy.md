@@ -14,6 +14,8 @@
   - Configure deployment to be HA (P2)
   - Validate all configuration options exposed by the operator (P3)
   - Migration and uninstall (P3)
+  - When Search CR is updated, MCH operator should not overwrite that config
+  - 
 
 Ticket: https://github.com/stolostron/acm-qe/issues/1536
 
@@ -53,6 +55,7 @@ Scenarios for data variations such as RBAC, managed clusters, or resource editin
 #### Error Scenarios
 > These must be excluded from canary tests because it will affect other tests running in the cluster.
   - Overview page renders in a degraded mode if it can't resolve the search query.
+  - Crash testing: Deleting PVC's, secrets making sure pods come back as expected
 
 #### More:
 https://github.com/stolostron/backlog/issues/22937
