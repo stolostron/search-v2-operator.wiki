@@ -9,11 +9,11 @@
 ## Integration (E2E) test outline
 
 #### Operator deployment and configuration
-  - Operator installs all components using default settings (P1)
+  - Operator installs all components using default settings (P1) (Done)
   - Configure Postgres to use a persistent volume. (P2)
   - Configure deployment to be HA (P2)
   - Validate all configuration options exposed by the operator (P3)
-  - Migration and uninstall (P3) (No data migration is supported, ACM upgrading from 2.6 to 2.7 should report to Postgres, when Search is disabled in MCH, 'search' should be properly uninstalled)
+  - Migration and uninstall (P3) (No data migration is supported, ACM upgrading from 2.6 to 2.7 should report to Postgres, when Search is disabled in MCH, 'search' should be properly uninstalled) (Done)
   - When Search CR is updated, MCH operator should not overwrite that config
 
 Ticket: https://github.com/stolostron/acm-qe/issues/1536
