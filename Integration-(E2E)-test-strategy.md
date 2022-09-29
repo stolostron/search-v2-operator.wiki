@@ -19,8 +19,8 @@
 Ticket: https://github.com/stolostron/acm-qe/issues/1536
 
 #### Add-on deployment and configuration
-  - Verify the search add-on is deployed in managed cluster and sends data to the hub (P1)
-  - Verify the search add-on can be configured to include or exclude specific resources. (P2)
+  - Verify the search add-on is deployed in managed cluster and sends data to the hub (P1). (Done)
+  - Verify the search add-on can be configured to include or exclude specific resources. (P2) (Done)
 
 Ticket: https://github.com/stolostron/acm-qe/issues/1537
 
