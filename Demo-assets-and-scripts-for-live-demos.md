@@ -13,7 +13,7 @@ oc create secret generic airline-app-config --from-literal=POSTGRESQL_DATABASE=m
 oc set env --from=secret/airline-app-config deployment/airline-app
 ```
 
-### API query
+### Query the API
 #### Setup
 ```bash
 oc create route passthrough search-api --service=search-search-api -n open-cluster-management
