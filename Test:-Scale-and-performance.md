@@ -3,12 +3,13 @@ We use [locust.io](http://www.locust.io) to simulate a large number of requests.
  
 ### Simulating managed clusters
 1. Clone the [search-indexer](https://github.com/stolostron/search-indexer) project.
-2. Login to the ACM hub cluster.  
+2. Login to the OpenShift cluster where search is deployed.  
     `oc login ...`
 3. Create route to the search-indexer service on your cluster.  
     `make test-scale-setup`
 4. Start Locust with `make test-scale-ui` or run headless with `make test-scale`.
 
+> Note: For v1, the aggregator deployment needs to be modified with the environment variable `SKIP_CLUSTER_VALIDATION=true`
 
 ### Simulating end users
 1. Clone the [search-v2-api](https://github.com/stolostron/search-v2-api) project.
