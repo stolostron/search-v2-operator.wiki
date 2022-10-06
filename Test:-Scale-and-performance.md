@@ -8,7 +8,7 @@ We use [locust.io](http://www.locust.io) to simulate a large number of requests.
 4. Start Locust with `make test-scale-ui` or run headless with `make test-scale`.
 
 > Note: For v1, modify the aggregator deployment with the environment variable `SKIP_CLUSTER_VALIDATION=true`  
->       `oc set env delpoyment/search-aggregator-???? SKIP_CLUSTER_VALIDATION=true`
+>       `oc set env delpoyment/search-aggregator-???? SKIP_CLUSTER_VALIDATION=true -n open-cluster-management`
 
 ### Simulating end users
 1. Clone the project [search-v2-api](https://github.com/stolostron/search-v2-api).
