@@ -1,4 +1,3 @@
-# Current Limitations of User Authorization in V2
 
 
 ## User data collection:
