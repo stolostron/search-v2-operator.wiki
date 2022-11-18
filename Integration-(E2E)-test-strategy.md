@@ -9,21 +9,22 @@
 ## Integration (E2E) test outline
 
 #### Operator deployment and configuration
-  - Operator installs all components using default settings (P1) (Done)
+  - Operator installs all components using default settings (P1)
   - Configure Postgres to use a persistent volume. (P2)
   - Configure deployment to be HA (P2)
   - Validate all configuration options exposed by the operator (P3)
-  - Migration and uninstall (P3) (No data migration is supported, ACM upgrading from 2.6 to 2.7 should report to Postgres, when Search is disabled in MCH, 'search' should be properly uninstalled) (Done)
+  - Migration and uninstall (P3) (No data migration is supported, ACM upgrading from 2.6 to 2.7 should report to Postgres, when Search is disabled in MCH, 'search' should be properly uninstalled)
     - [RHACM4K-9071 - Search - Verify ways to remove Installed search components from the hub](https://polarion.engineering.redhat.com/polarion/#/project/RHACM4K/workitem?id=RHACM4K-9071)
   - When Search CR is updated, MCH operator should not overwrite that config
+    - [RHACM4K-22613 - Search: Verify configurations passed from Installer is honoured in Search v2](https://polarion.engineering.redhat.com/polarion/#/project/RHACM4K/workitem?id=RHACM4K-22613)
 
 Ticket: https://github.com/stolostron/acm-qe/issues/1536
 
 #### Add-on deployment and configuration
-  - Verify the search add-on is deployed in managed cluster and sends data to the hub (P1). (Done)
+  - Verify the search add-on is deployed in managed cluster and sends data to the hub (P1).
     - [RHACM4K-1695 - Search - verify managed cluster info in the search page](https://polarion.engineering.redhat.com/polarion/#/project/RHACM4K/workitem?id=RHACM4K-1695)
     - [RHACM4K-3941 - Search - Search function can be disabled on the managed cluster](https://polarion.engineering.redhat.com/polarion/#/project/RHACM4K/workitem?id=RHACM4K-3941)
-  - Verify the search add-on can be configured to include or exclude specific resources. (P2) (Done)
+  - Verify the search add-on can be configured to include or exclude specific resources. (P2)
     - [RHACM4K-11351 - Search: Verify search-collector is able to consume an Alllow/Deny list to configure which resources are collected for search indexing](https://polarion.engineering.redhat.com/polarion/#/project/RHACM4K/workitem?id=RHACM4K-11351)
 
 Ticket: https://github.com/stolostron/acm-qe/issues/1537
