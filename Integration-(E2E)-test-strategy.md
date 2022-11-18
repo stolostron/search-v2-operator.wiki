@@ -14,13 +14,17 @@
   - Configure deployment to be HA (P2)
   - Validate all configuration options exposed by the operator (P3)
   - Migration and uninstall (P3) (No data migration is supported, ACM upgrading from 2.6 to 2.7 should report to Postgres, when Search is disabled in MCH, 'search' should be properly uninstalled) (Done)
+    - [RHACM4K-9071 - Search - Verify ways to remove Installed search components from the hub](https://polarion.engineering.redhat.com/polarion/#/project/RHACM4K/workitem?id=RHACM4K-9071)
   - When Search CR is updated, MCH operator should not overwrite that config
 
 Ticket: https://github.com/stolostron/acm-qe/issues/1536
 
 #### Add-on deployment and configuration
   - Verify the search add-on is deployed in managed cluster and sends data to the hub (P1). (Done)
+    - [RHACM4K-1695 - Search - verify managed cluster info in the search page](https://polarion.engineering.redhat.com/polarion/#/project/RHACM4K/workitem?id=RHACM4K-1695)
+    - [RHACM4K-3941 - Search - Search function can be disabled on the managed cluster](https://polarion.engineering.redhat.com/polarion/#/project/RHACM4K/workitem?id=RHACM4K-3941)
   - Verify the search add-on can be configured to include or exclude specific resources. (P2) (Done)
+    - [RHACM4K-11351 - Search: Verify search-collector is able to consume an Alllow/Deny list to configure which resources are collected for search indexing](https://polarion.engineering.redhat.com/polarion/#/project/RHACM4K/workitem?id=RHACM4K-11351)
 
 Ticket: https://github.com/stolostron/acm-qe/issues/1537
 
@@ -38,10 +42,15 @@ Ticket: https://github.com/stolostron/acm-qe/issues/1538
 > UI tests are automated using [Cypress](https://www.cypress.io/) and must focus on presentation, not data integrity. 
 Scenarios for data variations such as RBAC, managed clusters, or resource editing are **excluded from UI tests**. These must be covered by API tests.
   - Verify the search page renders, user can complete a simple search and results render correctly. (P1)
+    - [RHACM4K-17258 - Search: Button to trigger search query](https://polarion.engineering.redhat.com/polarion/#/project/RHACM4K/workitem?id=RHACM4K-17258)
   - Verify that the Overview page loads and renders correctly. (P1)
+    - [RHACM4K-537 - Search - Verify broad spectrum of search result and search overview page](https://polarion.engineering.redhat.com/polarion/#/project/RHACM4K/workitem?id=RHACM4K-537)
+    - [RHACM4K-411 - Search - Suggested search template and verify 'Show related resources' button](https://polarion.engineering.redhat.com/polarion/#/project/RHACM4K/workitem?id=RHACM4K-411)
   - Verify the details page (yaml and pod logs) works. (P2)
+    - [RHACM4K-537 - Search - Verify broad spectrum of search result and search overview page](https://polarion.engineering.redhat.com/polarion/#/project/RHACM4K/workitem?id=RHACM4K-537)
   - Verify that the search bar type ahead works. (P2)
   - Verify that save search works. (P3)
+    - [RHACM4K-412 - Search - Saved searches](https://polarion.engineering.redhat.com/polarion/#/project/RHACM4K/workitem?id=RHACM4K-412)
 
 #### Scalability
 > Scalability tests are automated using [locust](www.locust.io).
