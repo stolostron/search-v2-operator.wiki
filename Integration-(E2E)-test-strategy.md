@@ -44,6 +44,7 @@ Ticket: https://github.com/stolostron/acm-qe/issues/1538
 Scenarios for data variations such as RBAC, managed clusters, or resource editing are **excluded from UI tests**. These must be covered by API tests.
   - Verify the search page renders, user can complete a simple search and results render correctly. (P1)
     - [RHACM4K-17258 - Search: Button to trigger search query](https://polarion.engineering.redhat.com/polarion/#/project/RHACM4K/workitem?id=RHACM4K-17258)
+    - [RHACM4K-11226 - Search - Verify search queries work with keywords as expected](https://polarion.engineering.redhat.com/polarion/#/project/RHACM4K/workitem?id=RHACM4K-11226)
   - Verify that the Overview page loads and renders correctly. (P1)
     - [RHACM4K-537 - Search - Verify broad spectrum of search result and search overview page](https://polarion.engineering.redhat.com/polarion/#/project/RHACM4K/workitem?id=RHACM4K-537)
     - [RHACM4K-411 - Search - Suggested search template and verify 'Show related resources' button](https://polarion.engineering.redhat.com/polarion/#/project/RHACM4K/workitem?id=RHACM4K-411)
