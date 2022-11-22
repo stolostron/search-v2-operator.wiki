@@ -54,6 +54,9 @@ Scenarios for data variations such as RBAC, managed clusters, or resource editin
   - Verify that save search works. (P3)
     - [RHACM4K-412 - Search - Saved searches](https://polarion.engineering.redhat.com/polarion/#/project/RHACM4K/workitem?id=RHACM4K-412)
 
+#### Upgrade/Migration
+  - Upgrade from a release with search v1 (ACM 2.5 and 2.6) to a search v2 (ACM 2.7).
+
 #### Scalability
 > Scalability tests are automated using [locust](www.locust.io).
   - Simulate 100 managed clusters and 20 concurrent (P1)
