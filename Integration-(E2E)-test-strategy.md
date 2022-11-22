@@ -68,7 +68,8 @@ Scenarios for data variations such as RBAC, managed clusters, or resource editin
 #### Error Scenarios
 > These must be excluded from canary tests because it will affect other tests running in the cluster.
   - Overview page renders in a degraded mode if it can't resolve the search query.
-  - Crash testing: Deleting PVC's, secrets making sure pods come back as expected
+  - Crash testing: Deleting PVC's, secrets making sure pods come back as expected.
+  - Search operator must be able to recover if the search database becomes corrupted.
 
 #### More:
 https://github.com/stolostron/backlog/issues/22937
