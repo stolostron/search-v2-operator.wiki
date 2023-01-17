@@ -80,7 +80,7 @@ We do not use subscription root type today.
 # Queries supported by the Search Query API.
 type Query {
   # Search for resources and their relationships.
-  # *[PLACEHOLDER] Results only include kubernetes resources for which the authenticated user has list permission.*
+  # *Results only include Kubernetes resources for which the authenticated user has list permission.*
   #
   # For more information see the feature spec.
   search(input: [SearchInput]): [SearchResult]
@@ -96,35 +96,14 @@ type Query {
   # Returns all properties from resources currently in the index.
   searchSchema: Map
 
-  # Saved search queries for the authenticated user.
-  # **[PLACEHOLDER] This query is not yet implemented in V2.**
-  savedSearches: [userSearch]
-
   # Additional information about the service status or conditions found while processing the query.
   # This is similar to the errors query, but without implying that there was a problem processing the query.
   messages: [Message]
 }
 ```
 
-### Type Mutation
 
-These are mainly for internal uses - and used by ACM as a product. 
-```
-# Supported mutations
-type Mutation {
-  # Delete search query for the authenticated user.
-  # **[PLACEHOLDER] This query is not yet implemented in V2.**
-  deleteSearch(resource: String): String
-
-  # Save a search query for the authenticated user.
-  # **[PLACEHOLDER] This query is not yet implemented in V2.**
-  saveSearch(resource: String): String
-}
-```
-
-
-
-### Other Types
+### Types
 
 The types below are used above as input or output of the Queries under root Query type and Mutation type.
 ```
@@ -152,7 +131,7 @@ input SearchFilter {
   property: String!
 
   # Values for the property. Multiple values per property are interpreted as an OR operation.
-  # Optionally one of these operations `=,!,!=,>,>=,<,<=` can be included at the begining of the value.
+  # Optionally one of these operations `=,!,!=,>,>=,<,<=` can be included at the beginning of the value.
   # By default the equality operation is used.
   values: [String]!
 }
@@ -166,7 +145,7 @@ input SearchInput {
   keywords: [String]
 
   # List of SearchFilter, which is a key(property) and values.
-  # When multiple filters are provided, results will match all fiters (AND operation).
+  # When multiple filters are provided, results will match all filters (AND operation).
   filters: [SearchFilter]
 
   # Max number of results returned by the query.
@@ -220,7 +199,7 @@ type userSearch {
 
   # The search query in text format.
   # Example:
-  # - `kind:pod,deployment namespace:default bar foo`
+  # - `kind:Pod,Deployment namespace:default bar foo`
   searchText: String
 }
 ```
@@ -245,7 +224,7 @@ items: [Map]
 ``` 
 SearchResult is one of the key types that are used to model resources.
 Count returns all the count of items in the set.
-Item is the array of real kubernetes resource yaml snippets that search captures. Search does NOT capture the entire resource.
+Item is the array of real Kubernetes resource yaml snippets that search captures. Search does NOT capture the entire resource.
 Related resources hold the details of the type of resources we seek to find out relation.
 The above values are set taking into account the filters set using SearchInput. 
 
