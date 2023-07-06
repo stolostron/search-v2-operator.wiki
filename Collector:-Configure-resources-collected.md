@@ -101,8 +101,8 @@ subjects:
     kind: Policy
 ```
 
-## Restart the search add-on using a policy
-A current limitation is that the search add-on pod must restart to recognize a new `search-collector-config`. We can use a temporary policy to stop (scale down to 0) the search add-on in the managed clusters.
+## Restart the search add-on using a policy (ACM 2.6 and before)
+A limitation on ACM 2.6 and before requires that the search add-on pod is restarted to recognize a new `search-collector-config`. We can use a temporary policy to stop (scale down to 0) the search add-on in the managed clusters.
 
 #### Sample Policy
 No changes are needed for this sample.
