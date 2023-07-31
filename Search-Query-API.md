@@ -3,15 +3,16 @@ In this topic you will learn how to expose the search API with a route and how t
 The API is a [GraphQL](https://graphql.org/) endpoint. You can use any client like [curl](https://graphql.org/) or [Postman](https://www.postman.com/). In this topic we'll use [GraphQL Playground](https://github.com/graphql/graphql-playground) which is included with the search API deployment for development purposes.
 
 
-## Configure API access
-At this point you should have installed the Search operator (or RHACM) on your OpenShift cluster.
+# Configure API access
 
-### 1. Create a route to access the API from outside of your cluster.
+At this point you should have installed the Search operator or RHACM 2.7+ on your OpenShift cluster.
+
+### Create a route to access the API from outside of your cluster.
 ```
 oc create route passthrough search-api --service=search-search-api -n open-cluster-management
 ```
 
-### 2. (Optional) Enable the Playground GraphQL client
+### (Optional) Enable the Playground GraphQL client
 
 **[ACM 2.7 only]** Pause the search operator and enable Playground on the API deployment.  
 **NOTE:** When the operator is paused it stops watching and updating the search configuration resources.
