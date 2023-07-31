@@ -8,16 +8,17 @@ At this point you should have installed the Search operator on your OpenShift cl
 
 Use the following commands to enable the Playground client and create a route to access the API from outside of your cluster.
 ```
-# 1. Pause the operator.
-oc annotate search search-v2-operator -n open-cluster-management search-pause=true
-    
-# 2. Enable Playground on the API deployment.
-oc set env deployment/search-api -n open-cluster-management PLAYGROUND_MODE=true   
-
-# 3. Create a route to access the API from outside the cluster.
+# 1. Create a route to access the API from outside the cluster.
 oc create route passthrough search-api --service=search-search-api -n open-cluster-management
 
-# 4. Open Playground from your browser.
+# 2.a [ACM 2.7 only] Pause the operator and enable Playground on the API deployment.
+oc annotate search search-v2-operator -n open-cluster-management search-pause=true
+oc set env deployment/search-api -n open-cluster-management PLAYGROUND_MODE=true 
+    
+# 2.b [ACM 2.8 or later] Enable Playground on the Search operator.
+oc patch search search-v2-operator -n open-cluster-management --type json -p '[{"op": "add", "path": "/spec/deployments/queryapi/envVar", "value": [{"name":"PLAYGROUND_MODE", "value":"true"}]}]'
+
+# 3. Open Playground from your browser.
 PLAYGROUND_URL=https://$(oc get route search-api -o custom-columns=host:.spec.host --no-headers -n open-cluster-management)/playground
 echo "Open Playground from your browser: $PLAYGROUND_URL"
 ```
