@@ -3,22 +3,30 @@ In this topic you will learn how to expose the search API with a route and how t
 The API is a [GraphQL](https://graphql.org/) endpoint. You can use any client like [curl](https://graphql.org/) or [Postman](https://www.postman.com/). In this topic we'll use [GraphQL Playground](https://github.com/graphql/graphql-playground) which is included with the search API deployment for development purposes.
 
 
-## Configure API access
-At this point you should have installed the Search operator on your OpenShift cluster.
+### Configure API access
+At this point you should have installed the Search operator (or RHACM) on your OpenShift cluster.
 
-Use the following commands to enable the Playground client and create a route to access the API from outside of your cluster.
+### 1. Create a route to access the API from outside of your cluster.
 ```
-# 1. Create a route to access the API from outside the cluster.
 oc create route passthrough search-api --service=search-search-api -n open-cluster-management
+```
 
-# 2.a [ACM 2.7 only] Pause the operator and enable Playground on the API deployment.
+### 2. (Optional) Enable the Playground GraphQL client
+
+**[ACM 2.7 only]** Pause the search operator and enable Playground on the API deployment.  
+**NOTE:** When the operator is paused it stops watching and updating the search configuration resources.
+```
 oc annotate search search-v2-operator -n open-cluster-management search-pause=true
 oc set env deployment/search-api -n open-cluster-management PLAYGROUND_MODE=true 
+```
     
-# 2.b [ACM 2.8 or later] Enable Playground on the Search operator.
+**[ACM 2.8 or later]** Enable Playground on the Search operator spec.
+```
 oc patch search search-v2-operator -n open-cluster-management --type json -p '[{"op": "add", "path": "/spec/deployments/queryapi/envVar", "value": [{"name":"PLAYGROUND_MODE", "value":"true"}]}]'
+```
 
-# 3. Open Playground from your browser.
+Open Playground from your browser.
+```
 PLAYGROUND_URL=https://$(oc get route search-api -o custom-columns=host:.spec.host --no-headers -n open-cluster-management)/playground
 echo "Open Playground from your browser: $PLAYGROUND_URL"
 ```
