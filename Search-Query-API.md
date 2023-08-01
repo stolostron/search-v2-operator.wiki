@@ -14,23 +14,23 @@ oc create route passthrough search-api --service=search-search-api -n open-clust
 
 ### (Optional) Enable the Playground GraphQL client
 
-**[ACM 2.7 only]** Pause the search operator and enable Playground on the API deployment.  
-**NOTE:** When the operator is paused it stops watching and updating the search configuration resources.
-```
-oc annotate search search-v2-operator -n open-cluster-management search-pause=true
-oc set env deployment/search-api -n open-cluster-management PLAYGROUND_MODE=true 
-```
+1. a **(ACM 2.7 only)** Pause the search operator and enable Playground on the API deployment.  
+ **NOTE:** When the operator is paused it stops watching and updating the search configuration resources.
+    ```
+    oc annotate search search-v2-operator -n open-cluster-management search-pause=true
+    oc set env deployment/search-api -n open-cluster-management PLAYGROUND_MODE=true 
+    ```
     
-**[ACM 2.8 or later]** Enable Playground on the Search operator spec.
-```
-oc patch search search-v2-operator -n open-cluster-management --type json -p '[{"op": "add", "path": "/spec/deployments/queryapi/envVar", "value": [{"name":"PLAYGROUND_MODE", "value":"true"}]}]'
-```
+1. b **(ACM 2.8 or later)** Enable Playground on the Search operator spec.
+    ```
+    oc patch search search-v2-operator -n open-cluster-management --type json -p '[{"op": "add", "path": "/spec/deployments/queryapi/envVar", "value": [{"name":"PLAYGROUND_MODE", "value":"true"}]}]'
+    ```
 
-Open Playground from your browser.
-```
-PLAYGROUND_URL=https://$(oc get route search-api -o custom-columns=host:.spec.host --no-headers -n open-cluster-management)/playground
-echo "Open Playground from your browser: $PLAYGROUND_URL"
-```
+2. Open Playground from your browser.
+    ```
+    PLAYGROUND_URL=https://$(oc get route search-api -o custom-columns=host:.spec.host --no-headers -n open-cluster-management)/playground
+    echo "Open Playground from your browser: $PLAYGROUND_URL"
+    ```
 
 
 ## Authentication
