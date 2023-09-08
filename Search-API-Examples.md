@@ -43,7 +43,7 @@ curl --insecure --location \
 curl --insecure --location \
 --request POST $URL \
 --header "Authorization: Bearer $TOKEN" --header 'Content-Type: application/json' \
---data-raw '{"query":"query searchResultItems($input: [SearchInput]) {\n    searchResult: search(input: $input) {\n        items\n        }\n    }\n","variables":{"input":[{"keywords":[],"filters":[{"property":"kind","values":["Pod"]}],"limit":100}]}}'
+--data-raw '{"query":"query searchResultItems($input: [SearchInput]) {\n    searchResult: search(input: $input) {\n        items\n        }\n    }\n","variables":{"input":[{"keywords":[],"filters":[{"property":"kind","values":["Pod"]}],"limit":100}]}}' | jq
 ```
 
 ### Search for any resource containing the keyword "apple"
@@ -52,7 +52,7 @@ curl --insecure --location \
 --request POST $URL \
 --header "Authorization: Bearer $TOKEN" \
 --header 'Content-Type: application/json' \
---data-raw '{"query":"query searchResultItems($input: [SearchInput]) {\n    searchResult: search(input: $input) {\n        items\n        }\n    }\n","variables":{"input":[{"keywords":["apple"],"filters":[],"limit":100}]}}'
+--data-raw '{"query":"query searchResultItems($input: [SearchInput]) {\n    searchResult: search(input: $input) {\n        items\n        }\n    }\n","variables":{"input":[{"keywords":["apple"],"filters":[],"limit":100}]}}' | jq
 ```
 
 ### Search for ConfigMaps
@@ -61,6 +61,6 @@ curl --insecure --location \
 --request POST $URL \
 --header "Authorization: Bearer $TOKEN" \
 --header 'Content-Type: application/json' \
---data-raw '{"query":"query searchResultItems($input: [SearchInput]) {\n    searchResult: search(input: $input) {\n        items\n        }\n    }\n","variables":{"input":[{"keywords":[],"filters":[{"property":"kind","values":["ConfigMap"]}],"limit":100}]}}'
+--data-raw '{"query":"query searchResultItems($input: [SearchInput]) {\n    searchResult: search(input: $input) {\n        items\n        }\n    }\n","variables":{"input":[{"keywords":[],"filters":[{"property":"kind","values":["ConfigMap"]}],"limit":100}]}}' | jq
 ```
 
