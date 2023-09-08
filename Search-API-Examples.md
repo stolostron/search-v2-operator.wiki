@@ -9,7 +9,6 @@ For additional information check the topic [Search Query API](https://github.com
     oc create route passthrough search-api --service=search-search-api -n open-cluster-management
     export URL="https://$(oc get route search-api -n open-cluster-management | awk 'NR==2' |awk '{print $2;}')/searchapi/graphql"
     export TOKEN=$(oc whoami -t)
-    export URL=https://localhost:4010/searchapi/graphql  
     ```
 2. (Optional) The samples below use [jq](https://jqlang.github.io/jq/) to format the JSON response
 
