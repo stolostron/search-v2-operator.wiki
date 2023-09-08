@@ -15,7 +15,7 @@ For additional information check the topic [Search Query API](https://github.com
 
 ## Examples
 
-### Search for resources with the label "app=search" [label:app=search]
+### Search for resources with the label "app=search"
 ```
 curl --insecure --location \
 --request POST $URL \
@@ -23,7 +23,7 @@ curl --insecure --location \
 --data-raw '{"query":"query q($input: [SearchInput]) { search(input: $input) { items } }","variables":{"input":[{"keywords":[],"filters":[{"property":"label","values":["app=search"]}], "limit":100}]}}' | jq
 ```
 
-### Search resources related to any resource with the label "app=search" [label:app=search]
+### Search resources related to any resource with the label "app=search"
 ```
 curl --insecure --location \
 --request POST $URL \
@@ -39,15 +39,13 @@ curl --insecure --location \
 --data-raw '{"query":"query q($input: [SearchInput]) { search(input: $input) { related { kind count items } } }","variables":{"input":[{"relatedKinds":["Secret"], "keywords":[],"filters":[{"property":"label","values":["app=search"]}], "limit":100}]}}' | jq
 ```
 
-### Search for Pods [kind:Pod]
-
+### Search for Pods
 ```
 curl --insecure --location \
 --request POST $URL \
 --header "Authorization: Bearer $TOKEN" --header 'Content-Type: application/json' \
 --data-raw '{"query":"query searchResultItems($input: [SearchInput]) {\n    searchResult: search(input: $input) {\n        items\n        }\n    }\n","variables":{"input":[{"keywords":[],"filters":[{"property":"kind","values":["Pod"]}],"limit":100}]}}'
 ```
-
 
 ### Search for any resource containing the keyword "apple"
 ```
@@ -58,7 +56,7 @@ curl --insecure --location \
 --data-raw '{"query":"query searchResultItems($input: [SearchInput]) {\n    searchResult: search(input: $input) {\n        items\n        }\n    }\n","variables":{"input":[{"keywords":["apple"],"filters":[],"limit":100}]}}'
 ```
 
-### Search for ConfigMaps [kind:ConfigMap]
+### Search for ConfigMaps
 ```
 curl --insecure --location \
 --request POST $URL \
