@@ -11,7 +11,7 @@ EXPLAIN ANALYZE SELECT sourceid, edgetype, destid FROM search.edges WHERE edgety
 EXPLAIN DELETE from search.resources WHERE uid IN ('locust-2/130b8376-0496-4fa5-8bc2-897d8bbdaf26'); | **Resync**: Delete resources | N/A | Index Scan using resources_pkey on resources
   |   |   |  
 --- **API QUERIES** --- | | |
-EXPLAIN ANALYZE SELECT DISTINCT data->>'name' from search.resources; | **Autocomplete**: Unsorted values for name . | 2539 ms | Should not use Disk
-EXPLAIN ANALYZE SELECT DISTINCT data->>'name' as d from search.resources ORDER BY d ASC; | **Autocomplete**: Sorted values for name. | 3258 ms | Parallel Seq Scan on resources
-EXPLAIN ANALYZE SELECT DISTINCT data->>'status' from search.resources; | **Autocomplete**: Unsorted values of 'status'; | 1395 ms | Should not use Disk
-EXPLAIN ANALYZE SELECT DISTINCT data->>'status' as d from search.resources ORDER BY d ASC; | **Autocomplete**: Sorted values of 'status' | 1160 ms | Parallel Seq Scan on resources
+EXPLAIN ANALYZE SELECT DISTINCT data->'name' from search.resources; | **Autocomplete**: Unsorted values for name . | 2539 ms | Should not use Disk
+EXPLAIN ANALYZE SELECT DISTINCT data->'name' as d from search.resources ORDER BY d ASC; | **Autocomplete**: Sorted values for name. | 3258 ms | Parallel Seq Scan on resources
+EXPLAIN ANALYZE SELECT DISTINCT data->'status' from search.resources; | **Autocomplete**: Unsorted values of 'status'; | 1395 ms | Should not use Disk
+EXPLAIN ANALYZE SELECT DISTINCT data->'status' as d from search.resources ORDER BY d ASC; | **Autocomplete**: Sorted values of 'status' | 1160 ms | Parallel Seq Scan on resources
