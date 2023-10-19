@@ -8,7 +8,7 @@ Queries | Description | Expected execution plan | 5Mil  (50 cluster * 100k)
 EXPLAIN ANALYZE SELECT uid, data FROM search.resources WHERE cluster='locust-2' AND uid!='cluster__locust-2' | **Resync**: Get existing cluster resources. | Bitmap Index Scan on data_cluster_idx | 38 ms 
 EXPLAIN ANALYZE SELECT count(*) FROM search.resources WHERE cluster='locust-3' AND data->'_hubClusterResource' IS NOT NULL; | **Sync**: Total cluster resources used to validate data. | Bitmap Index Scan on data_cluster_idx | 51 ms
 EXPLAIN ANALYZE SELECT sourceid, edgetype, destid FROM search.edges WHERE edgetype!='interCluster' AND cluster='locust-2'; | **Resync**: Get existing edges | Bitmap Index Scan on edges_cluster_idx | 5 ms
-EXPLAIN DELETE from search.resources WHERE uid IN ('locust-2/130b8376-0496-4fa5-8bc2-897d8bbdaf26'); | **Resync**: Delete resources | N/A | Index Scan using resources_pkey on resources
+EXPLAIN DELETE from search.resources WHERE uid IN ('locust-2/130b8376-0496-4fa5-8bc2-897d8bbdaf26'); | **Resync**: Delete resources | Index Scan using resources_pkey on resources| N/A 
   |   |   |  
 --- **API QUERIES** --- | | |
 EXPLAIN ANALYZE SELECT DISTINCT data->'name' from search.resources; | **Autocomplete**: Unsorted values for name. | Should not use Disk | 2539 ms
