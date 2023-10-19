@@ -3,13 +3,13 @@ List of Key Database Tuning Parameters that may effect Search. This is by no mea
 ## Summary
 Summary of recommended Postgres tuning for ACM Search.
 
-Config parameter | Formula | System Default | Search Default | 5Mil  (50 cluster * 100k) | 10Mil (100 cluster * 100k)
+Configuration parameter | Formula | System Default | Search Default | 5Mil  (50 cluster * 100k) | 10Mil (100 cluster * 100k)
 -- | -- | -- | -- | -- | --
-**Container configuration** |||||
-Container: memory        | MemLimit       | -  | 4GB | 8GB |  
-Container: Shared Memory | MemLimit * 0.25 | 64MB | 64MB (will increase) | 1GB |  
+**--- CONTAINER config ---** |||||
+Total Memory        | MemLimit       | -  | 4GB | 8GB |  
+Shared Memory | MemLimit * 0.25 | 64MB | 64MB (will increase) | 1GB |  
 |||||
-**PostgreSQL configuration** |  |  |  |  |
+**--- POSTGRES config ---** |  |  |  |  |
 work_mem (searchuser)    | MemLimit *0.25 / max_connections | 4MB | 32MB | 64MB |  
 effective_cache_size     | MemLimit * 0.5  | 128MB | 128MB | 2GB |  
 shared_buffers           | MemLimit * 0.25 | 64MB | 64MB | 1GB |  
