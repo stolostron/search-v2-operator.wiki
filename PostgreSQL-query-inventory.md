@@ -21,3 +21,4 @@ EXPLAIN ANALYZE SELECT * from search.resources WHERE data->>'kind' ILIKE 'secret
 EXPLAIN ANALYZE SELECT * from search.resources WHERE data->'kind' ?\| ARRAY['Secret','Pod']; | **Search**: by multiple kind values. No RBAC. | 2000 ms | Bitmap Index Scan on data_kind_idx
 EXPLAIN ANALYZE SELECT * from search.resources WHERE data->'status' ?\| ARRAY['Running','Failed']; | **Search**: by multiple status values. No RBAC. | 234 ms |  Workers Planned: 6
 EXPLAIN ANALYZE SELECT * from search.resources WHERE data->'label' @> '{"app":"search"}'; | **Search**: by label, no RBAC. | 300ms | Workers Planned: 6 
+TODO: query for `restarts > 5` | | | |
