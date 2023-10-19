@@ -15,3 +15,9 @@ EXPLAIN ANALYZE SELECT DISTINCT data->'name' from search.resources; | **Autocomp
 EXPLAIN ANALYZE SELECT DISTINCT data->'name' as d from search.resources ORDER BY d ASC; | **Autocomplete**: Sorted values for name. | 3258 ms | Parallel Seq Scan on resources
 EXPLAIN ANALYZE SELECT DISTINCT data->'status' from search.resources; | **Autocomplete**: Unsorted values of 'status'; | 1395 ms | Should not use Disk
 EXPLAIN ANALYZE SELECT DISTINCT data->'status' as d from search.resources ORDER BY d ASC; | **Autocomplete**: Sorted values of 'status' | 1160 ms | Parallel Seq Scan on resources
+EXPLAIN ANALYZE SELECT * from search.resources WHERE data->'kind' ? 'Secret'; | **Search**: by kind, no RBAC. `Current syntax.` | 1800ms | Bitmap Index Scan on data_kind_idx
+EXPLAIN ANALYZE SELECT * from search.resources WHERE data->>'kind' = 'Secret'; | **Search**: by kind, no RBAC. `Same as above but faster, should we use this?` | 400ms | Workers Planned: 6
+EXPLAIN ANALYZE SELECT * from search.resources WHERE data->>'kind' ILIKE 'secret'; | **Search**: by kind, lowercased | 850ms | Workers Planned: 6
+EXPLAIN ANALYZE SELECT * from search.resources WHERE data->'kind' ?\| ARRAY['Secret','Pod']; | **Search**: by multiple kind values. No RBAC. | 2000 ms | Bitmap Index Scan on data_kind_idx
+EXPLAIN ANALYZE SELECT * from search.resources WHERE data->'status' ?\| ARRAY['Running','Failed']; | **Search**: by multiple status values. No RBAC. | 234 ms |  Workers Planned: 6
+EXPLAIN ANALYZE SELECT * from search.resources WHERE data->'label' @> '{"app":"search"}'; | **Search**: by label, no RBAC. | 300ms | Workers Planned: 6 
