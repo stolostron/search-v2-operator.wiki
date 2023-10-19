@@ -5,7 +5,7 @@ psql -h localhost -p 5432 -d search -U searchuser
 ```
 Using oc cli
 ```
-oc rsh <postgres-pod-id>
+oc rsh $(oc get pods -n open-cluster-management|grep 'search-postgres'|awk '{print $1}') psql -d search -U searchuser
 ```
 
 # Queries
