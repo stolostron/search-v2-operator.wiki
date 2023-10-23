@@ -1,21 +1,21 @@
 List of Key Database Tuning Parameters that may effect Search. This is by no means all the parameters available for tuning, but we suspect that we should first focus on these only.
 
 ## Summary
-Summary of recommended Postgres tuning for ACM Search.
+Postgres tuning for ACM Search.
 
-Configuration parameter | Formula | System Default | Search Default | 5Mil  (50 cluster * 100k) | 10Mil (100 clusters) | 25Mil (250 clusters)
+Configuration parameter | Formula | System Default | Search Default | 5 MIL (50 clusters * 100k) | 10 MIL (100 clusters) | 25 MIL (250 clusters)
 -- | -- | -- | -- | -- | -- | --
 **--- CONTAINER config ---** |||||
-Memory Limit    | MemLimit                 | N/A  | 4GB         | 8GB |  
-Memory Request  | **[??? MemLimit * 0.5]** | N/A  | 1GB         | 4GB |
-Shared Memory   | MemLimit * 0.25          | 64MB | 64MB -> **[??? 1GB]** | 1GB |  
-Storage         | **[???]**                | N/A  | 10GB        | 10GB       |
+Memory Limit    | MemLimit                 | N/A  | 4 GB         | 8 GB |  
+Memory Request  | **[??? MemLimit * 0.5]** | N/A  | 1 GB         | 4 GB |
+Shared Memory   | MemLimit * 0.25          | 64MB | 64 MB -> **[??? 1 GB]** | 1 GB |  
+Storage         | **[???]**                | N/A  | 10 GB        | 10 GB       |
 **--- POSTGRES config ---** | --- | --- | --- | --- | --- | ---
-work_mem (searchuser)       | MemLimit * 0.25 / max_connections| 4MB   | 32MB -> **[??? 64MB]** | 64MB |  
-effective_cache_size        | MemLimit * 0.5                   | 128MB | 128MB -> **[??? 2GB]** | 2GB  |  
-shared_buffers              | MemLimit * 0.25                  | 64MB  | 64MB  -> **[??? 1GB]** | 1GB  |  
-max_parallel_workers_per_gather | **[???]**                    | 2     | 2 -> **[??? 8]** | 8    |  
-maintenance_work_mem        | MemLimit *.05                    | 64MB  | 64MB         | 64MB | 
+work_mem (searchuser)       | MemLimit * 0.25 / max_connections| 4 MB   | 32 MB -> **[??? 64 MB]** | 64 MB |  
+effective_cache_size        | MemLimit * 0.5                   | 128 MB | 128 MB -> **[??? 2 GB]** | 2 GB  |  
+shared_buffers              | MemLimit * 0.25                  | 64 MB  | 64 MB  -> **[??? 1 GB]** | 1 GB  |  
+max_parallel_workers_per_gather | **[???]**                    | 2      | 2 -> **[??? 8]**         | 8     |  
+maintenance_work_mem        | MemLimit *.05                    | 64 MB  | 64 MB                    | 64 MB | 
 
 
 ### Reference:
