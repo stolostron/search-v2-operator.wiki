@@ -11,8 +11,8 @@ Memory Request  | MemLimit /2              | N/A   | 1 GB            | 4 GB |
 Shared Memory   | MemLimit * 0.25          | 64 MB | 1 GB (was 64MB) | 1 GB |  
 Storage         | **??? TBD**                | N/A   | 10 GB           | 10 GB|
 **--- POSTGRES config ---** | --- | --- | --- | --- | --- | ---
-work_mem (searchuser)       | MemLimit * 0.25 / max_connections| 4 MB   | 64 MB (was 32MB)  | 64 MB |  
-effective_cache_size        | MemLimit * 0.5                   | 128 MB | 2 GB (was 128MB)  | 2 GB  |  
+work_mem (searchuser)       | MemLimit * 0.25 / max_connections| 4 MB   | 64 MB (was 16 MB) | 64 MB |  
+effective_cache_size        | MemLimit * 0.5                   | 128 MB | 2 GB (was 128 MB) | 2 GB  |  
 shared_buffers              | MemLimit * 0.25                  | 64 MB  | 1GB (was 64 MB)   | 1 GB  |  
 max_parallel_workers_per_gather | **??? TBD**                  | 2      | 8 (was 2)         | 8     |  
 maintenance_work_mem        | MemLimit *.05                    | 64 MB  | 64 MB             | 64 MB | 
