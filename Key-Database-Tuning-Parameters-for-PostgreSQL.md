@@ -6,10 +6,10 @@ Postgres tuning for ACM Search.
 Configuration parameter | Formula | System Default | Search Default (2.9) | 5 MIL (50 clusters * 100k) | 10 MIL (100 clusters) | 25 MIL (250 clusters)
 -- | -- | -- | -- | -- | -- | --
 **--- CONTAINER config ---** |||||
-Memory Limit    | MemLimit                 | N/A   | 4 GB            | 8 GB |  
-Memory Request  | MemLimit /2              | N/A   | 1 GB            | 4 GB |
+Memory Limit    | MemLimit                 | N/A   | 4 GB            | 4 GB |  
+Memory Request  | MemLimit /2              | N/A   | 1 GB            | 2 GB |
 Shared Memory   | MemLimit * 0.25          | 64 MB | 1 GB (was 64MB) | 1 GB |  
-Storage         | **??? TBD**                | N/A   | 10 GB           | 10 GB|
+Storage         | **??? TBD**              | N/A   | 10 GB           | 10 GB|
 **--- POSTGRES config ---** | --- | --- | --- | --- | --- | ---
 work_mem (searchuser)       | MemLimit * 0.25 / max_connections| 4 MB   | 64 MB (was 16 MB) | 64 MB |  
 effective_cache_size        | MemLimit * 0.5                   | 128 MB | 2 GB (was 128 MB) | 2 GB  |  
