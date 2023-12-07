@@ -54,9 +54,6 @@ Postman example: Note that this is a `POST` request.
 ## Sample Queries
 
 1. Search for deployments:  
-
- - Using Postman
-
     Query:
     ```
     query mySearch($input: [SearchInput]) {
@@ -78,24 +75,6 @@ Postman example: Note that this is a `POST` request.
     ```
     Result:
     <img width="1916" alt="image" src="https://user-images.githubusercontent.com/4671325/169153585-21aaf264-bd79-4971-9195-46bc3c90a7f8.png">
-
- - Using Curl
- ```
- curl --insecure --location 'https://<search-api Route>/searchapi/graphql' \
---header 'Content-Type: application/json' \
---header 'Authorization: Bearer <token>' \
---data '{"query":"query mySearch($input: [SearchInput]) {\n    searchResult: search(input: $input) {\n    \t\titems\n        }\n}","variables":{"input":[{"keywords":[],"filters":[{"property":"kind","values":["Deployment"]}],"limit":10}]}}'
- ```
-
- ### Export the search result to csv
-
- The results obtained from querying the search api can be converted to csv format using **jq**.
- ```
- curl --insecure --location 'https://<search-api Route>/searchapi/graphql' \
---header 'Content-Type: application/json' \
---header 'Authorization: Bearer <token>' \
---data '{"query":"query mySearch($input: [SearchInput]) {\n    searchResult: search(input: $input) {\n    \t\titems\n        }\n}","variables":{"input":[{"keywords":[],"filters":[{"property":"kind","values":["Deployment"]}],"limit":10}]}}'|jq -r '.data.searchResult[].items|(map(keys) | add | unique) as $cols | map(. as $row | $cols | map($row[.])) as $rows | $cols, $rows[] | @csv'
- ```
 
 ## Generic Schema
 The schema is one of the most important concepts when working with a GraphQL API. It specifies the capabilities of the API and defines how clients can request the data. It is often seen as a contract between the server and client. A schema is simply a collection of GraphQL types.  There are 3 special root types that are entry points for all requests sent by the client:
