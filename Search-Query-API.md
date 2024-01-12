@@ -5,7 +5,7 @@ The API is a [GraphQL](https://graphql.org/) endpoint. You can use any client li
 
 ## Configure API access
 
-At this point you should have installed the Search operator or RHACM 2.7+ on your OpenShift cluster.
+Pre-requisite: Red Hat Advanced Cluster Management 2.7 or later. Or the search operator deployed manually.
 
 ### Create a route to access the API from outside of your cluster.
 ```
