@@ -1,7 +1,7 @@
 Starting in ACM 2.5, you can control which resources are collected by search using allow/deny rules.
 
-## Feature spec
-https://github.com/stolostron/search-collector#dev-preview-search-configurable-collection
+## Feature documentation
+https://access.redhat.com/documentation/en-us/red_hat_advanced_cluster_management_for_kubernetes/2.9/html/observability/searching-in-the-console-intro#creating-search-configurable-collection
 
 ## Distribute the ConfigMap to the managed clusters using a policy
 
