@@ -14,15 +14,15 @@ For additional information check the topic [Search Query API](https://github.com
 
 ## Examples
 
-### Search for resources with the label "app=search"
+### Search for resources with the label "app=search", return count and items
 ```
 curl --insecure --location \
 --request POST $URL \
 --header "Authorization: Bearer $TOKEN" --header 'Content-Type: application/json' \
---data-raw '{"query":"query q($input: [SearchInput]) { search(input: $input) { items } }","variables":{"input":[{"keywords":[],"filters":[{"property":"label","values":["app=search"]}], "limit":100}]}}' | jq
+--data-raw '{"query":"query q($input: [SearchInput]) { search(input: $input) { count items } }","variables":{"input":[{"keywords":[],"filters":[{"property":"label","values":["app=search"]}], "limit":100}]}}' | jq
 ```
 
-### Search resources related to any resource with the label "app=search"
+### Search for resources related to resources with the label "app=search"
 ```
 curl --insecure --location \
 --request POST $URL \
@@ -43,7 +43,7 @@ curl --insecure --location \
 curl --insecure --location \
 --request POST $URL \
 --header "Authorization: Bearer $TOKEN" --header 'Content-Type: application/json' \
---data-raw '{"query":"query searchResultItems($input: [SearchInput]) {\n    searchResult: search(input: $input) {\n        items\n        }\n    }\n","variables":{"input":[{"keywords":[],"filters":[{"property":"kind","values":["Pod"]}],"limit":100}]}}' | jq
+--data-raw '{"query":"query searchResultItems($input: [SearchInput]) { searchResult: search(input: $input) { count items } }","variables":{"input":[{"keywords":[],"filters":[{"property":"kind","values":["Pod"]}],"limit":100}]}}' | jq
 ```
 
 ### Search for any resource containing the keyword "apple"
