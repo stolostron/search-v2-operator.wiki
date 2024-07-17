@@ -25,10 +25,10 @@ Expected Behavior:
 
 How to test:
 
-1. Add nodeSelector to MCH:
-spec:
-  nodeSelector:
-    node-role.kubernetes.io/infra: "
+1. Add nodeSelector to MCH:   
+`spec:`  
+  `nodeSelector:`  
+    `node-role.kubernetes.io/infra: "`  
 
 2. Check Search CR to ensure the infra nodeSelector is propagated there.
 3. Check if Search pods are restarted with the new nodeSelector.
