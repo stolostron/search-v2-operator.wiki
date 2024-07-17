@@ -93,3 +93,4 @@ oc patch clustermanagementaddons search-collector --type='json' -p='[{"op":"add"
    kubectl taint nodes <node-name> node-role.kubernetes.io/infra=:NoSchedule
 6. Check if the klusterlet-addon-search-xxxxx pod is running on the new node.
 
+Additional information in https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.10/html/add-ons/add-ons-overview#add-ons-klusterlet
