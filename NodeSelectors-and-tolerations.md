@@ -1,7 +1,7 @@
 # Taint and Toleration Scenarios for Search Pods
 ## Overview
 
-Taints and tolerations in Kubernetes are mechanisms to ensure that pods are scheduled only on appropriate nodes. A taint on a node allows the node to repel a set of pods. Tolerations are applied to pods to allow them to schedule onto nodes with matching taints. This document covers how search pods respond under three different taint/toleration configurations: for the hub only, for managed clusters only, and for both.   
+Taints and tolerations in Kubernetes are mechanisms to ensure that pods are scheduled only on appropriate nodes. A taint on a node allows the node to repel a set of pods. Tolerations are applied to pods to allow them to schedule onto nodes with matching taints. This document covers how search pods respond under different taint/toleration configurations on the hub and managed clusters.   
 
 ### On the Hub Cluster
 
