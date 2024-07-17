@@ -33,9 +33,9 @@ How to test:
 2. Check Search CR to ensure the infra nodeSelector is propagated there.
 3. Check if Search pods are restarted with the new nodeSelector.
 4. If a matching node with infra label and taints is available, the new pods should get scheduled there. Else, they will remain pending.
-5. If there are no matching nodes, add infra label and taint to a node on hub cluster. 
-   kubectl label nodes <node-name> node-role.kubernetes.io/infra=""
-   kubectl taint nodes <node-name> node-role.kubernetes.io/infra=:NoSchedule
+5. If there are no matching nodes, add infra label and taint to a node on hub cluster.    
+   `kubectl label nodes <node-name> node-role.kubernetes.io/infra=""`   
+   `kubectl taint nodes <node-name> node-role.kubernetes.io/infra=:NoSchedule`
 6. Check if all Search pods are running on the new node.
 
 ### On the Managed Cluster
@@ -46,8 +46,8 @@ Search Pods: On the managed cluster, no tolerations or node selectors are specif
 
 Expected Behavior:
 
-    Search Pods on the managed cluster: The search pods can run on any node.    
-    Outcome: Search functionality should work seamlessly on the managed cluster, and the pods should get scheduled on any node.
+Search Pods on the managed cluster: The search pods can run on any node.    
+Outcome: Search functionality should work seamlessly on the managed cluster, and the pods should get scheduled on any node.
 
 
 #### 2. Customize with a Node Selector
@@ -88,9 +88,9 @@ oc patch clustermanagementaddons search-collector --type='json' -p='[{"op":"add"
 
 3. Check if Addon Search pods are restarted with the new nodeSelector and tolerations.
 4. If a matching node with infra label and taints is available, the new pods should get scheduled there. Else, they will remain pending.
-5. If there are no matching nodes, add infra label and taint to a node on the managed cluster. 
-   kubectl label nodes <node-name> node-role.kubernetes.io/infra=""
-   kubectl taint nodes <node-name> node-role.kubernetes.io/infra=:NoSchedule
+5. If there are no matching nodes, add infra label and taint to a node on the managed cluster.    
+   `kubectl label nodes <node-name> node-role.kubernetes.io/infra=""   `
+   `kubectl taint nodes <node-name> node-role.kubernetes.io/infra=:NoSchedule`
 6. Check if the klusterlet-addon-search-xxxxx pod is running on the new node.
 
 Additional information in https://docs.redhat.com/en/documentation/red_hat_advanced_cluster_management_for_kubernetes/2.10/html/add-ons/add-ons-overview#add-ons-klusterlet
