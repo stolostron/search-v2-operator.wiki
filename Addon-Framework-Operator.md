@@ -49,6 +49,7 @@ So, the search-collector on the managed cluster won't be able to connect to the 
 2024-06-21T10:13:38.173260502Z E0621 10:13:38.173255       1 sender.go:308] SEND ERROR: 401 Unauthorized
 2024-06-21T10:13:38.173302350Z W0621 10:13:38.173265       1 sender.go:321] Error during last sync. Resending in 10m0s.
 ```
+This will result in stale data showing up in Search results as the managed cluster cannot connect to the hub.
 
 ### Solution:
 
