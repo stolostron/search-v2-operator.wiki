@@ -75,35 +75,35 @@ export MANAGED_CLUSTER=bare-metal
 export VM_NAMESPACE=openshift-cnv
 export VM_NAME=centos7-gray-owl-35
 export MANAGED_CLUSTER_TOKEN=$(oc -n ${MANAGED_CLUSTER} get secret vm-actor -o jsonpath={.data.token} | base64 -d)
-export PROXY_SERVER=https://$(oc get route -n multicluster-engine cluster-proxy-addon-user -o=jsonpath='{.spec.host}')/$MANAGED_CLUSTER
+export CLUSTER_PROXY=https://$(oc get route -n multicluster-engine cluster-proxy-addon-user -o=jsonpath='{.spec.host}')/$MANAGED_CLUSTER
 ```
 
 1. List VMs
 ```
-curl --cacert ./hub-ca.crt $PROXY_SERVER/apis/kubevirt.io/v1/namespaces/$VM_NAMESPACE/virtualmachines \
+curl --cacert ./hub-ca.crt $CLUSTER_PROXY/apis/kubevirt.io/v1/namespaces/$VM_NAMESPACE/virtualmachines \
 --header "Authorization: Bearer $MANAGED_CLUSTER_TOKEN"
 ```
 2. START VM
 ```
 curl --cacert ./hub-ca.crt -X PUT \
-$PROXY_SERVER/apis/subresources.kubevirt.io/v1/namespaces/$VM_NAMESPACE/virtualmachines/$VM_NAME/start \
+$CLUSTER_PROXY/apis/subresources.kubevirt.io/v1/namespaces/$VM_NAMESPACE/virtualmachines/$VM_NAME/start \
 --header "Authorization: Bearer $MANAGED_CLUSTER_TOKEN"
 ```
 3. STOP VM
 ```
 curl --cacert ./hub-ca.crt -X PUT \
-$PROXY_SERVER/apis/subresources.kubevirt.io/v1/namespaces/$VM_NAMESPACE/virtualmachines/$VM_NAME/stop \
+$CLUSTER_PROXY/apis/subresources.kubevirt.io/v1/namespaces/$VM_NAMESPACE/virtualmachines/$VM_NAME/stop \
 --header "Authorization: Bearer $MANAGED_CLUSTER_TOKEN"
 ```
 4. PAUSE VM
 ```
 curl --cacert ./hub-ca.crt -X PUT \
-$PROXY_SERVER/apis/subresources.kubevirt.io/v1/namespaces/$VM_NAMESPACE/virtualmachineinstances/$VM_NAME/pause \
+$CLUSTER_PROXY/apis/subresources.kubevirt.io/v1/namespaces/$VM_NAMESPACE/virtualmachineinstances/$VM_NAME/pause \
 --header "Authorization: Bearer $MANAGED_CLUSTER_TOKEN"
 ```
 5. UNPAUSE VM
 ```
 curl --cacert ./hub-ca.crt -X PUT \
-$PROXY_SERVER/apis/subresources.kubevirt.io/v1/namespaces/$VM_NAMESPACE/virtualmachineinstances/$VM_NAME/unpause \
+$CLUSTER_PROXY/apis/subresources.kubevirt.io/v1/namespaces/$VM_NAMESPACE/virtualmachineinstances/$VM_NAME/unpause \
 --header "Authorization: Bearer $MANAGED_CLUSTER_TOKEN"
 ```
