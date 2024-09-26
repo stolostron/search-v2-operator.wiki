@@ -46,11 +46,11 @@ spec:
           - virtualmachineinstances/unpause
         verbs:
           - update
-  clusterRoleBinding:
-    subject:
-      kind: ServiceAccount
-      name: vm-actor
-      namespace: open-cluster-management-agent-addon
+  clusterRoleBinding:
+    subject:
+      kind: ServiceAccount
+      name: vm-actor
+      namespace: open-cluster-management-agent-addon
 EOF
 done
 echo "🚀 Virtual Machine tech preview setup complete."
