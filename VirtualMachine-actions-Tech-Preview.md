@@ -6,47 +6,47 @@ Starting with ACM 2.12, we are added a Virtual Machine view to the infrastructur
 This Technical Preview feature needs to be enabled with the following steps.
 
 1. Enable ACM console to show the actions
-```
-oc patch configmap console-mce-config -n multicluster-engine -p '{"data": {"VIRTUAL_MACHINE_ACTIONS": "enabled"}}'
-oc patch configmap console-config -n open-cluster-management -p '{"data": {"VIRTUAL_MACHINE_ACTIONS": "enabled"}}'
-```
+    ```
+    oc patch configmap console-mce-config -n multicluster-engine -p '{"data": {"VIRTUAL_MACHINE_ACTIONS": "enabled"}}'
+    oc patch configmap console-config -n open-cluster-management -p '{"data": {"VIRTUAL_MACHINE_ACTIONS": "enabled"}}'
+    ```
 2. For each managed cluster, create and configure a ManagedServiceAccount to execute the action.
-```
-oc apply -n "${MANAGED_CLUSTER}" -f - << EOF
-apiVersion: authentication.open-cluster-management.io/v1beta1
-kind: ManagedServiceAccount
-metadata:
-  name: vm-actor
-  labels:
-    app: search
-spec:
-  rotation: {}
----
-apiVersion: rbac.open-cluster-management.io/v1alpha1
-kind: ClusterPermission
-metadata:
-  name: vm-actions
-  labels:
-    app: search
-spec:
-  clusterRole:
-    rules:
-      - apiGroups:
-          - subresources.kubevirt.io
-        resources:
-          - virtualmachines/start
-          - virtualmachines/stop
-          - virtualmachines/restart
-          - virtualmachineinstances/pause
-          - virtualmachineinstances/unpause
-        verbs:
-          - update
-  clusterRoleBinding:
-    subject:
-      kind: ServiceAccount
+    ```
+    oc apply -n "${MANAGED_CLUSTER}" -f - << EOF
+    apiVersion: authentication.open-cluster-management.io/v1beta1
+    kind: ManagedServiceAccount
+    metadata:
       name: vm-actor
-      namespace: open-cluster-management-agent-addon
-```
+      labels:
+        app: search
+    spec:
+      rotation: {}
+    ---
+    apiVersion: rbac.open-cluster-management.io/v1alpha1
+    kind: ClusterPermission
+    metadata:
+      name: vm-actions
+      labels:
+        app: search
+    spec:
+      clusterRole:
+        rules:
+          - apiGroups:
+              - subresources.kubevirt.io
+            resources:
+              - virtualmachines/start
+              - virtualmachines/stop
+              - virtualmachines/restart
+              - virtualmachineinstances/pause
+              - virtualmachineinstances/unpause
+            verbs:
+              - update
+      clusterRoleBinding:
+        subject:
+          kind: ServiceAccount
+          name: vm-actor
+          namespace: open-cluster-management-agent-addon
+    ```
 
 
 
