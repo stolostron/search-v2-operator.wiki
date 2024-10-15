@@ -12,7 +12,7 @@ The actions available from ACM are:
 
 This Technical Preview feature needs to be enabled with the following steps.
 
-1. Enable ACM console to show the actions
+1. Enable ACM console to show the actions. Update these 2 config maps.
     ```
     oc patch configmap console-mce-config -n multicluster-engine -p '{"data": {"VIRTUAL_MACHINE_ACTIONS": "enabled"}}'
     oc patch configmap console-config -n open-cluster-management -p '{"data": {"VIRTUAL_MACHINE_ACTIONS": "enabled"}}'
