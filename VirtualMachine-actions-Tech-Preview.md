@@ -17,7 +17,7 @@ This Technical Preview feature needs to be enabled with the following steps.
     oc patch configmap console-mce-config -n multicluster-engine -p '{"data": {"VIRTUAL_MACHINE_ACTIONS": "enabled"}}'
     oc patch configmap console-config -n open-cluster-management -p '{"data": {"VIRTUAL_MACHINE_ACTIONS": "enabled"}}'
     ```
-2. For each managed cluster, create and configure a ManagedServiceAccount to execute the action.
+2. For each managed cluster, create and configure a ManagedServiceAccount to execute the action. Note that you'll need to repeat this step after adding new managed clusters.
     ```
     oc apply -n "${MANAGED_CLUSTER}" -f - << EOF
     apiVersion: authentication.open-cluster-management.io/v1beta1
