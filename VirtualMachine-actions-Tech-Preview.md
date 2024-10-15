@@ -3,6 +3,13 @@ Red Hat Advanced Cluster Management provides visibility to **Virtual Machine** r
 
 Starting with ACM 2.12, we are added a Virtual Machine view to the infrastructure menu on the main navigation. We also added the ability to trigger actions on the Virtual Machine resources shown on the ACM console.
 
+The actions available from ACM are:
+- Start
+- Stop
+- Restart
+- Pause
+- Unpause
+
 This Technical Preview feature needs to be enabled with the following steps.
 
 1. Enable ACM console to show the actions
