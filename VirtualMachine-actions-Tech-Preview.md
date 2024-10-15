@@ -17,9 +17,8 @@ This Technical Preview feature needs to be enabled with the following steps.
     oc patch configmap console-mce-config -n multicluster-engine -p '{"data": {"VIRTUAL_MACHINE_ACTIONS": "enabled"}}'
     oc patch configmap console-config -n open-cluster-management -p '{"data": {"VIRTUAL_MACHINE_ACTIONS": "enabled"}}'
     ```
-2. For each managed cluster, create and configure a ManagedServiceAccount to execute the action. Note that you'll need to repeat this step after adding new managed clusters.
+2. For each managed cluster, create and configure a ManagedServiceAccount to execute the action. Note that you'll need to repeat this step after adding new managed clusters. Save the yaml file below and use `oc apply -n {MANAGED_CLUSTER} -f /path/to/file`
     ```
-    oc apply -n "${MANAGED_CLUSTER}" -f - << EOF
     apiVersion: authentication.open-cluster-management.io/v1beta1
     kind: ManagedServiceAccount
     metadata:
@@ -54,9 +53,6 @@ This Technical Preview feature needs to be enabled with the following steps.
           name: vm-actor
           namespace: open-cluster-management-agent-addon
     ```
-
-
-
 
 
 ### Automating the configuration
