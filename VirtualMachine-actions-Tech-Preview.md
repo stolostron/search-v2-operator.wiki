@@ -15,7 +15,6 @@ This Technical Preview feature needs to be enabled with the following steps.
 1. Enable ACM console to show the actions. Update these 2 config maps.
     ```
     oc patch configmap console-mce-config -n multicluster-engine -p '{"data": {"VIRTUAL_MACHINE_ACTIONS": "enabled"}}'
-    oc patch configmap console-config -n open-cluster-management -p '{"data": {"VIRTUAL_MACHINE_ACTIONS": "enabled"}}'
     ```
 2. For each managed cluster, create and configure a ManagedServiceAccount to execute the action. Note that you'll need to repeat this step after adding new managed clusters. Save the yaml file below and use `oc apply -n {MANAGED_CLUSTER} -f /path/to/file`
     ```
@@ -62,7 +61,6 @@ The following script automates the configuration steps above.
 ```bash
 # Enable Virtual Machine actions tech preview in the console.
 oc patch configmap console-mce-config -n multicluster-engine -p '{"data": {"VIRTUAL_MACHINE_ACTIONS": "enabled"}}'
-oc patch configmap console-config -n open-cluster-management -p '{"data": {"VIRTUAL_MACHINE_ACTIONS": "enabled"}}'
 
 # Create configuration resources for each Managed Cluster.
 echo -e "\nCreating a ManagedServiceAccount and associated ClusterPermission resource for each Managed Cluster...\n"
@@ -115,10 +113,8 @@ echo "🚀 Virtual Machine tech preview setup complete."
 ```bash
 # Disable Virtual Machine actions tech preview in the console.
 oc patch configmap console-mce-config -n multicluster-engine -p '{"data": {"VIRTUAL_MACHINE_ACTIONS": "disabled"}}'
-oc patch configmap console-config -n open-cluster-management -p '{"data": {"VIRTUAL_MACHINE_ACTIONS": "disabled"}}'
 
 # Delete ManagedServiceAccounts and ClusterPermissions used by VM actions
-oc delete managedserviceaccount -A -l app=search
-oc delete clusterpermission -A -l app=search
+oc delete managedserviceaccount,clusterpermission -A -l app=search
 echo "🚀 Virtual Machine tech preview cleanup complete."
 ```
