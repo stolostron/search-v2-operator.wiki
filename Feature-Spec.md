@@ -14,9 +14,9 @@ Developers have created an application that spreads across multiple clusters. An
 ### Search Operator [(repo)](https://github.com/stolostron/search-v2-operator)
 - Deploys, configures, and monitors the components.
 
-### Database [(repo)](https://catalog.redhat.com/software/containers/rhel8/postgresql-13/5ffdbdef73a65398111b8362)
-- [PostgreSQL 13](https://catalog.redhat.com/software/containers/rhel8/postgresql-13/5ffdbdef73a65398111b8362)
-- [PostgreSQL 16](https://catalog.redhat.com/software/containers/rhel9/postgresql-16/657b03866783e1b1fb87e142?gs&q=postgresql-16) ACM 2.13.0 and later
+### Database
+- [PostgreSQL 13](https://catalog.redhat.com/software/containers/rhel8/postgresql-13/5ffdbdef73a65398111b8362) - RHACM 2.7 to 2.12
+- [PostgreSQL 16](https://catalog.redhat.com/software/containers/rhel9/postgresql-16/657b03866783e1b1fb87e142?gs&q=postgresql-16) - RHACM 2.13 and later
 
 ### Collector [(repo)](https://github.com/stolostron/search-collector)
 - Deployed on each managed cluster.
