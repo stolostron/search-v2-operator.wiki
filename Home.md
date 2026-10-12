@@ -12,7 +12,7 @@ Topic | Description
 [Role Based Access Control (RBAC)](https://github.com/stolostron/search-v2-operator/blob/main/docs/RBAC.md) | Deep dive into the RBAC implementation.
 [Configurable resource collection](https://github.com/stolostron/search-collector#dev-preview-search-configurable-collection) | Configure which resources are collected by search. [Use Policy to distribute the config](https://github.com/stolostron/search-v2-operator/wiki/Collector:-Configure-resources-collected)   
 [Global Search Role](https://github.com/stolostron/search-v2-operator/wiki/Global-Search-User-Configuration) | Configure user for global search. [Global Search User Configuration](https://github.com/stolostron/search-v2-operator/wiki/Global-Search-User-Configuration)
-[Enable Postgres Metrics](https://github.com/stolostron/search-v2-operator/wiki/Search-Postgres-Metrics-Exporter.md) | Configure search-postgres prometheus metrics sidecar exporter
+[Enable Postgres Metrics](https://github.com/stolostron/search-v2-operator/wiki/Search-Postgres-Metrics-Exporter) | Configure search-postgres prometheus metrics sidecar exporter
 
 
 ## Developer documentation
